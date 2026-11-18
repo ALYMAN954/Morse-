@@ -229,6 +229,21 @@ ol.act{margin:8px 0 0;padding-inline-start:22px}
 .errc .bad{color:var(--bad);font-weight:600}.errc .goodt{color:var(--good);font-weight:600}
 select{font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-width:180px}
 details.faq{border-top:1px solid var(--line);padding-block:8px}details.faq summary{font-weight:600;cursor:pointer}
+.foot .by{margin-block-start:34px;font-size:11px;opacity:.7;font-weight:400}.foot .pol{font-size:1.05em}
+.cbanner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#e6f4ea;border:2px solid #2e7d32;color:#14401a;border-radius:12px;padding:10px 14px;margin-block:10px}
+.celeb{text-align:center}.celeb .trophy{font-size:56px;line-height:1}.celeb .btn.big{font-size:1.15em;padding:14px 26px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cbanner{background:#10301a;color:#c8f0d0;border-color:#4caf50}}
+:root[data-theme=dark] .cbanner{background:#10301a;color:#c8f0d0;border-color:#4caf50}
+.btn.dis{opacity:.45;cursor:not-allowed}
+.redbox{margin-block:16px 6px;border:3px solid #c62828;background:#fdecea;color:#7a0c0c;border-radius:12px;padding:16px 18px}
+.redchk{display:flex;gap:14px;align-items:flex-start;cursor:pointer}.redchk input{width:28px;height:28px;flex:none;accent-color:#c62828;margin-top:4px}
+.rbody{display:block;flex:1;min-width:0}.rt{display:flex;flex-direction:column;gap:2px;font-size:1.3em;font-weight:800;color:#b71c1c}
+.rul{margin:10px 0 0;padding-inline-start:0;list-style:none;display:flex;flex-direction:column;gap:10px}.rul li{display:flex;flex-direction:column;gap:2px;font-size:1.08em;font-weight:600;border-block-start:1px solid #e8a9a4;padding-block-start:8px}
+.rl[lang=ar]{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}.redhint{margin:12px 0 0;font-size:.95em;font-weight:700;color:#8e1111}
+.redbox.ro{opacity:1}
+:root[data-theme=dark] .redbox,:root:not([data-theme=light]) .redbox{}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .redbox{background:#3a1414;color:#ffd7d3;border-color:#ef5350}:root:not([data-theme=light]) .rt{color:#ff8a80}:root:not([data-theme=light]) .redhint{color:#ffab9f}}
+:root[data-theme=dark] .redbox{background:#3a1414;color:#ffd7d3;border-color:#ef5350}:root[data-theme=dark] .rt{color:#ff8a80}:root[data-theme=dark] .redhint{color:#ffab9f}
 .cert{width:1123px;height:794px;background:#fff;padding:26px;font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;color:#14262d}
 .cert-in{height:100%;border:6px double #b38a3e;border-radius:6px;padding:26px 60px;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center}
 .cert-logo{width:300px;height:auto}.cert-org{color:#1fa9ad;font-weight:800;letter-spacing:.08em;font-size:19px;margin-top:6px}.cert-org2{color:#b38a3e;font-weight:800;letter-spacing:.16em;font-size:16px}
@@ -815,7 +830,8 @@ Object.assign(TXT,{
  gateT:['Read this page before you start','اقرأ هذه الصفحة قبل أن تبدأ'],
  gateS:['Please read the instructions carefully. The Start button unlocks after {G} seconds.','يرجى قراءة الإرشادات بعناية. يُفتح زر البدء بعد {G} ثانية.'],
  gateBtn:['Start the test','ابدأ الاختبار'],gateWait:['Please read... {n} s','يرجى القراءة... {n} ث'],
- ivT:['Interventions','التدخلات'],ivS:['Select the interventions you would apply for your result. This part is not scored.','اختر التدخلات التي ستطبقها بحسب نتيجتك. هذا الجزء بلا درجات.'],
+ ivT:['Interventions','التدخلات'],ivS:['Tick the interventions you would apply for your result. This part is optional and not scored.','ضع علامة على التدخلات التي ستطبقها بحسب نتيجتك. هذا الجزء اختياري وبلا درجات.'],
+ ivRedMsg:['You must tick the red item and read it before you continue.','يجب أن تضع علامة على البند الأحمر وتقرأه قبل المتابعة.'],ivRedWait:['Please read the red item first, then try again in a few seconds.','يرجى قراءة البند الأحمر أولًا ثم حاول بعد ثوانٍ.'],ivRedHint:['Required: tick this item after reading it. The next button unlocks 5 seconds later.','مطلوب: ضع علامة على هذا البند بعد قراءته. يُفتح زر التالي بعد 5 ثوانٍ.'],
  ivNeed:['Select at least one intervention to continue.','اختر تدخلًا واحدًا على الأقل للمتابعة.'],ivRec:['Policy interventions for this risk level','تدخلات السياسة لمستوى الخطر هذا'],ivGot:['required interventions selected','من التدخلات المطلوبة تم اختيارها'],ivExtra:['not part of this level','ليست ضمن هذا المستوى'],ivKOk:['Correct intervention for this risk level','التدخل الصحيح لمستوى الخطر هذا'],ivKNo:['Selected, but not required at this level','اخترته وليس مطلوبًا في هذا المستوى'],ivCheck:['Show the correct answer','أظهر الإجابة الصحيحة'],yourRes:['Your result','نتيجتك'],ivPol:['Please review the hospital policy NUR-017 (Rev-6), pages 6 and 7.','يرجى مراجعة سياسة المستشفى NUR-017 (Rev-6)، الصفحتان 6 و7.'],
  unitOther:['Write your unit name (capital letters)','اكتب اسم قسمك (بحروف كبيرة)'],admIv:['Expected interventions chosen least often','التدخلات المتوقعة الأقل اختيارًا'],admUnit:['All units','كل الأقسام'],
  mBody:['You have finished the 6 required cases. Finish now to get your results, and your certificate if every item was correct (100%). You can also continue up to 13 cases for more practice. This is optional.','أنهيت الحالات الست المطلوبة. أنهِ الآن لتحصل على نتيجتك، وعلى شهادتك إن كانت كل البنود صحيحة (100%). ويمكنك المتابعة حتى 13 حالة لمزيد من التدريب. هذا اختياري.'],
@@ -845,6 +861,12 @@ const num=n=>S.lang==='ar'&&!S.latin?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦�
 const $=id=>document.getElementById(id);
 const scoreOf=a=>a.reduce((s,v,i)=>s+ITEMS[i].p[v],0);
 const same=(i,x,y)=>ITEMS[i].p[x]===ITEMS[i].p[y];
+let redTm=0;
+function redSync(r){
+  clearTimeout(redTm);const b=$('ivgo'),al=$('ivalert');
+  const upd=()=>{const ok=redReady(r);if(b){b.classList.toggle('dis',!ok);b.setAttribute('aria-disabled',String(!ok));}if(ok&&al)al.hidden=true;};
+  upd();if(r.red&&!redReady(r))redTm=setTimeout(upd,RED_MS-(Date.now()-r.redAt)+60);
+}
 function submitCur(){
   const sc=SC.find(x=>x.id===S.cur),ans=S.draft.slice();
   const ok=ans.filter((v,i)=>same(i,v,sc.a[i])).length,us=scoreOf(ans),ts=scoreOf(sc.a);
@@ -853,10 +875,11 @@ function submitCur(){
 }
 function stats(){
   const rows=S.order.map(id=>SC.find(x=>x.id===id)).filter(s=>s&&S.res[s.id]),tot=rows.length*6,ok=rows.reduce((a,s)=>a+S.res[s.id].ok,0);
-  const pct=tot?Math.round(ok/tot*100):0;
-  return {rows,tot,ok,pct,pass:okCount()>=REQ};
+  const att=attCount(),good=okCount(),pass=!S.prac&&good>=REQ;
+  const pct=pass?100:(tot?Math.round(ok/tot*100):0);
+  return {rows,tot,ok,pct,pass,att,good};
 }
-const fmtDate=()=>new Date().toLocaleDateString(S.lang==='ar'?'ar-SA-u-nu-latn':'en-GB',{year:'numeric',month:'long',day:'numeric'});
+const fmtDate=d=>(d?new Date(d):new Date()).toLocaleDateString(S.lang==='ar'?'ar-SA-u-nu-latn':'en-GB',{year:'numeric',month:'long',day:'numeric'});
 function ratHtml(sc,r){
   const rows=ITEMS.map((it,i)=>{const j=sc.a[i],why=sc.rat?sc.rat[i]:GR[i][j],good=same(i,r.ans[i],j);
     return `<div class="rat"><div><span class="badge ${good?'ok':'no'}">${good?'✓':'✗'}</span> <b>${num(i+1)}. ${esc(p(it.q))}: ${esc(p(it.o[j]))}</b> <span class="pt2">+${num(it.p[j])}</span></div><div class="muted">${esc(p(why))}</div></div>`;}).join('');
@@ -875,7 +898,8 @@ const setPanel=()=>{const sg=(k,v,l)=>`<button data-act="pref" data-k="${k}" dat
   return `<section class="setp"><div><h3>${esc(t('thL'))}</h3><div class="seg">${sg('theme','auto',t('thAuto'))}${sg('theme','light',t('thLight'))}${sg('theme','dark',t('thDark'))}</div></div>
   <div><h3>${esc(t('colL'))}</h3><div class="seg">${cols.map(c=>`<button class="sw" style="background:${c[1]}" data-act="pref" data-k="accent" data-v="${c[0]}" aria-pressed="${PREF.accent===c[0]}" aria-label="${esc(t(c[2]))}" title="${esc(t(c[2]))}"></button>`).join('')}</div></div>
   <div><h3>${esc(t('fsL'))}</h3><div class="seg">${sg('fs',0,'A')}${sg('fs',1,'A+')}${sg('fs',2,'A++')}</div></div></section>`;};
-const foot=()=>`<footer class="foot">${esc(t('by'))}<br><b class="pol">${esc(t('disc'))}</b>${SHEET_URL&&!IS_OWNER?`<br><button class="linkbtn" data-act="admin">${esc(t('sup'))}</button>`:''}</footer>`;
+const VER='v2026.11.18';
+const foot=()=>`<footer class="foot"><b class="pol">${esc(t('disc'))}</b>${SHEET_URL&&!IS_OWNER?`<br><button class="linkbtn" data-act="admin">${esc(t('sup'))}</button>`:''}<div class="by">${esc(t('by'))} · <bdi dir="ltr">${VER}</bdi></div></footer>`;
 const UNITS=[['MMSW',['Male Medical Surgical Ward','جناح الباطنة والجراحة للرجال']],['FMSW',['Female Medical Surgical Ward','جناح الباطنة والجراحة للنساء']],['PW',['','']],['OTHER',['Others','أخرى']]];
 const UALIAS={'MALE WARD':'MMSW','MAL WORD':'MMSW','MALE MEDICAL SURGICAL WARD':'MMSW','FEMALE WARD':'FMSW','FEMALE MEDICAL SURGICAL WARD':'FMSW'};
 const normUnit=u=>{const x=String(u||'').trim().toUpperCase().replace(/\s+/g,' ');return UALIAS[x]||x;};
@@ -889,6 +913,7 @@ const isRe=id=>String(id).indexOf('#')>-1;
 const baseOf=id=>String(id).split('#')[0];
 const bases=()=>S.order.filter(id=>!isRe(id));
 const baseCount=()=>bases().length;
+const attCount=()=>bases().filter(id=>S.res[id]).length;
 const fullDone=id=>!!S.res[id]&&(!S.pair[id]||!!S.res[S.pair[id]]);
 const doneCount=()=>bases().filter(fullDone).length;
 const caseOk=id=>fullDone(id)&&S.res[id].ok===6&&(!S.pair[id]||!!(S.res[S.pair[id]]&&S.res[S.pair[id]].ok===6));
@@ -1061,9 +1086,9 @@ function retakeTest(){
   S.res={};S.order=[];S.pair={};S.plan=null;S.seen6=false;S.modal=false;S.rec='';S.recN=-1;S.cur=null;S.draft=[];S.msg='';
   S.t0=Date.now();S.ext=false;S.expired=false;newPlan();nextCase();
 }
-const modalHtml=()=>`<div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdl-t"><div class="box"><h2 id="mdl-t">${esc(t('mTitle'))}</h2><p>${esc(t('mBody'))}</p>
-  <p class="muted" style="margin:0 0 14px;font-size:14px">${esc(tm(t('mTime')))}</p>
-  <div class="row"><button class="btn" id="m-cont" data-act="mcont">${esc(t('mCont'))}</button><button class="btn ghost" data-act="mfin">${esc(t('mFin'))}</button></div></div></div>`;
+const modalHtml=()=>`<div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mdl-t"><div class="box celeb"><div class="trophy" aria-hidden="true">🎓</div><h2 id="mdl-t">${esc(t('mTitle'))}</h2><p style="font-size:1.1em">${esc(t('mBody'))}</p>
+  <div class="row" style="justify-content:center"><button class="btn big" id="m-print" data-act="mprint">${esc(t('mPrint'))}</button><button class="btn ghost" id="m-later" data-act="mlater">${esc(t('mLater'))}</button></div></div></div>`;
+const bannerHtml=()=>(!S.prac&&(S.view==='play'||S.view==='hub')&&!S.modal&&okCount()>=REQ&&!(getPass(S.hid)||{}).printed)?`<div class="cbanner" role="status"><span>🎓 <b>${esc(t('banT'))}</b></span><button class="btn" data-act="bprint">${esc(t('banBtn'))}</button></div>`:'';
 function progDots(k){
   const b=bases();let h='<div class="dots" aria-hidden="true">';
   for(let i=1;i<=Math.max(REQ,b.length);i++){const id=b[i-1],ok=id&&caseOk(id),bad=id&&fullDone(id)&&!ok;h+=`<i class="${ok?'done':bad?'fail':''}${i===k?' cur':''}"></i>`;}
@@ -1135,7 +1160,7 @@ function vStart(){
    <div><label class="f" for="in-hid">${esc(t('hid'))}</label><input id="in-hid" type="text" inputmode="numeric" dir="ltr" autocomplete="off" value="${esc(S.hid)}"></div>
    <div><label class="f" for="in-unit">${esc(t('unit'))}</label><select id="in-unit" style="width:100%"><option value="" ${S.uSel?'':'selected'} disabled>${esc(t('unitPh'))}</option>${UNITS.map(u=>`<option value="${u[0]}" ${S.uSel===u[0]?'selected':''}>${u[0]==='OTHER'?esc(p(u[1])):u[0]+(u[1][0]?' · '+esc(p(u[1])):'')}</option>`).join('')}</select>${S.uSel==='OTHER'?`<input id="in-uo" type="text" dir="ltr" autocomplete="off" style="margin-block-start:8px;text-transform:uppercase" placeholder="${esc(t('unitOther'))}" value="${esc(S.uOther||'')}">`:''}</div>
   </div>
-  <button class="btn" id="go" data-act="go" ${ready?'':'disabled'}>${esc(started?t('resume'):t('start'))}</button></section>
+  <div class="row"><button class="btn" id="go" data-act="go" ${ready?'':'disabled'}>${esc(started?t('resume'):t('start'))}</button>${(getPass(S.hid)&&S.hid.trim())?`<button class="btn ghost" id="mycert" data-act="mycert">🎓 ${esc(t('myCert'))}</button>`:''}</div><p id="msg" class="muted" role="status" style="margin:8px 0 0">${esc(S.msg)}</p></section>
   <section class="panel"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${esc(t('pracT'))}</h3><p class="muted" style="margin:4px 0 0">${esc(t('pracS'))}</p></div><button class="btn ghost" id="prbtn" data-act="prac" ${ready?'':'disabled'}>${esc(t('pracBtn'))}</button></div></section>`;
 }
 
@@ -1189,20 +1214,29 @@ function vHub(){
    ${s.re?`<span class="tag mid">${esc(t('reTag'))}</span> `:''}${r?`<span class="tag ${r.ok===6?'ok':r.ok>=4?'mid':'no'}">${num(r.ok)}/6 ${esc(t('items'))}</span>`:`<span class="tag todo">${esc(t('todo'))}</span>`}</div></button>`}).join('')}</div>`;
 }
 const ivLv=r=>riskIdx(r.ts);
+const RED=IVL.find(x=>x[0]==='M11'),RED_MS=5000;
 function ivItem(x,cls,ch,dis,tick){
-  return `<label class="chk${cls}"><input type="checkbox" data-iv value="${x[0]}" ${ch?'checked':''} ${dis?'disabled':''}><span>${tick?'<b class="ck" aria-hidden="true">✓ </b>':''}${esc(p(x[2]))}${x[3]?`<ul class="ivd">${x[3].map(d=>`<li>${esc(p(d))}</li>`).join('')}</ul>`:''}</span></label>`;
+  return `<label class="chk${cls}"><input type="checkbox" data-iv value="${x[0]}" ${ch?'checked':''} ${dis?'disabled':''}><span>${tick?'<b class="ck" aria-hidden="true">✓ </b>':''}${esc(p(x[2]))}</span></label>`;
 }
-function ivGrid(r,done){
-  const sel=new Set(r.iv||[]);
-  if(!done)return `<div class="ivs">${[0,1].map(c=>`<div class="ivcol">${IVL.slice(c*15,c*15+15).map(x=>ivItem(x,'',sel.has(x[0]),false,false)).join('')}</div>`).join('')}</div>`;
-  const lv=ivLv(r),own=IVL.filter(x=>x[1]===lv),h=Math.ceil(own.length/2);
-  return `${lv>0?`<p class="plus"><b>${esc(t(lv===1?'ivPlus1':'ivPlus2'))}</b></p>`:''}<div class="ivs">${[own.slice(0,h),own.slice(h)].map(col=>`<div class="ivcol">${col.map(x=>ivItem(x,' okc',sel.has(x[0]),true,true)).join('')}</div>`).join('')}</div>`;
+/* list for one risk level (own items only; M11 is the fixed red item) */
+function ivLevel(lv,sel,done){
+  const own=IVL.filter(x=>x[1]===lv&&x[0]!=='M11'),h=Math.ceil(own.length/2);
+  return `<p class="muted" style="margin:0 0 6px"><b>${esc(p(RISK[lv].n))}</b></p>${lv>0?`<p class="plus"><b>${esc(t(lv===1?'ivPlus1':'ivPlus2'))}</b></p>`:''}<div class="ivs">${[own.slice(0,h),own.slice(h)].map(col=>`<div class="ivcol">${col.map(x=>ivItem(x,done?' okc':'',sel.has(x[0]),done,done)).join('')}</div>`).join('')}</div>`;
 }
-function actsHtml(r){
-  const lv=ivLv(r),sel=r.iv||[],objs=sel.map(c=>IVL.find(x=>x[0]===c)).filter(Boolean),good=objs.filter(x=>x[1]<=lv).length,bad=objs.filter(x=>x[1]>lv);
-  return `<p style="margin:12px 0 6px"><b>${esc(t('ivSum').replace('{a}',num(good)).replace('{b}',num(bad.length)))}</b></p>
-  ${bad.length?`<h3 style="margin:10px 0 6px">${esc(t('ivMis'))}</h3><div class="ivs one">${bad.map(x=>ivItem(x,' noc',true,true,false)).join('')}</div>`:`<p class="muted">${esc(t('ivNoMis'))}</p>`}
-  <div class="note" style="margin-block-start:10px"><b>${esc(t('ivPol'))}</b></div>`;
+/* the fixed red mandatory item: always English + Arabic, large */
+function redHtml(r,must){
+  const bl=x=>`<span class="rl" lang="en" dir="ltr">${esc(x[0])}</span><span class="rl" lang="ar" dir="rtl">${esc(x[1])}</span>`;
+  return `<div class="redbox${must?'':' ro'}"><label class="redchk">${must?`<input type="checkbox" data-red ${r.red?'checked':''}>`:'<b class="ck" aria-hidden="true">✓</b>'}<span class="rbody"><span class="rt"><span lang="en" dir="ltr">${esc(RED[2][0])}</span><span lang="ar" dir="rtl">${esc(RED[2][1])}</span></span>
+  <ul class="rul">${RED[3].map(d=>`<li>${bl(d)}</li>`).join('')}</ul></span></label>${must?`<p class="redhint">${esc(t('ivRedHint'))}</p>`:''}</div>`;
+}
+const redReady=r=>!!(r&&r.red&&r.redAt&&Date.now()-r.redAt>=RED_MS);
+function ivSelect(r){
+  const sel=new Set(r.iv||[]),lv=riskIdx(r.us);
+  return `<h3 style="margin-block-start:16px">${esc(t('ivT'))}</h3><p class="muted" style="margin:0 0 8px">${esc(t('ivS'))}</p>${ivLevel(lv,sel,false)}${redHtml(r,true)}<div class="note warn" id="ivalert" role="alert" hidden>${esc(t('ivRedMsg'))}</div>`;
+}
+function ivReveal(r){
+  const lu=riskIdx(r.us),lc=riskIdx(r.ts);
+  return `<h3 style="margin-block-start:16px">${esc(t('ivRec'))} (${esc(p(RISK[lc].n))})</h3>${lu!==lc?ivLevel(lc,new Set(),true):''}${redHtml(r,false)}<div class="note" style="margin-block-start:10px"><b>${esc(t('ivPol'))}</b></div>`;
 }
 function vPlay(){
   const sc=SC.find(x=>x.id===S.cur),r=S.res[sc.id],lock=!!r,rev=!!(r&&r.ivShown),P=S.prac,k=bases().indexOf(baseOf(sc.id))+1;
@@ -1228,24 +1262,24 @@ function vPlay(){
   if(!lock){h+=`<div class="row" style="margin-block-start:16px"><button class="btn" id="sub" data-act="submit" disabled>${esc(t('submit'))}</button><span class="muted" id="subhint" style="font-size:14px">${esc(t('answerAll'))}</span></div>`;}
   h+=`</section>`;
   if(lock){
-    const ivOk=!!(r.iv&&r.iv.length),rk=RISK[riskIdx(r.ts)],uk=RISK[riskIdx(r.us)],can=canReport(),pendRe=S.pair[sc.id]&&!S.res[S.pair[sc.id]];
+    const rk=RISK[riskIdx(r.ts)],uk=RISK[riskIdx(r.us)],can=canReport(),pendRe=S.pair[sc.id]&&!S.res[S.pair[sc.id]];
     const ivDone=!!r.ivShown;
     const last=false;
     let nextBtn='',finBtn='';
     if(P){
       const fin=pracFinished();
-      nextBtn=`<button class="btn" data-neediv ${ivOk?'':'disabled'} data-act="${fin?'pend':'next'}">${esc(fin?t('pFinish'):pendRe?t('reBtn'):t('next'))}</button>`;
-      if(!fin&&!P.cfg.n&&doneCount()>=1&&!pendRe)finBtn=`<button class="btn ghost" data-neediv ${ivOk?'':'disabled'} data-act="pend">${esc(t('pFinish'))}</button>`;
+      nextBtn=`<button class="btn" data-act="${fin?'pend':'next'}">${esc(fin?t('pFinish'):pendRe?t('reBtn'):t('next'))}</button>`;
+      if(!fin&&!P.cfg.n&&doneCount()>=1&&!pendRe)finBtn=`<button class="btn ghost" data-act="pend">${esc(t('pFinish'))}</button>`;
     }else{
-      nextBtn=last?'':`<button class="btn" data-neediv ${ivOk?'':'disabled'} data-act="next">${esc(pendRe?t('reBtn'):(okCount()===REQ&&!S.seen6?t('cont'):t('next')))}</button>`;
-      finBtn=can&&!pendRe?`<button class="btn ghost" data-neediv ${ivOk?'':'disabled'} data-act="report">${esc(t('finish'))}</button>`:'';
+      nextBtn=last?'':`<button class="btn" data-act="next">${esc(pendRe?t('reBtn'):(okCount()===REQ&&!S.seen6?t('cont'):t('next')))}</button>`;
+      finBtn=can&&!pendRe?`<button class="btn ghost" data-act="report">${esc(t('finish'))}</button>`:'';
     }
-    if(!ivDone){nextBtn=`<button class="btn" data-neediv ${ivOk?'':'disabled'} data-act="ivshow">${esc(t('ivCheck'))}</button>`;finBtn='';}
+    if(!ivDone){nextBtn=`<button class="btn${redReady(r)?'':' dis'}" id="ivgo" data-act="ivshow" aria-disabled="${!redReady(r)}">${esc(t('ivCheck'))}</button>`;finBtn='';}
     h+=`<section class="panel" id="fbk">${ivDone?`<div class="cheer" role="status" dir="ltr" lang="en">${esc(cheer(sc,r))}</div><div class="grid2"><div class="result risk-${riskIdx(r.us)}"><small>${esc(t('yourTotal'))}</small><div class="big">${num(r.us)} / 125</div><b>${esc(p(uk.n))}</b></div>
     <div class="result risk-${riskIdx(r.ts)}"><small>${esc(t('trueTotal'))}</small><div class="big">${num(r.ts)} / 125</div><b>${esc(p(rk.n))}</b></div></div>
     <p><b><bdi dir="ltr">${num(r.ok)}/${num(6)}</bdi></b> ${esc(t('items'))}</p>${errHtml(sc,r)}<div class="note" style="margin-block-start:12px">${esc(p(sc.nt))}</div>${ratHtml(sc,r)}`:`<h3 style="margin:0 0 8px">${esc(t('yourRes'))}</h3><div class="result risk-${riskIdx(r.us)}" style="max-width:380px"><small>${esc(t('yourTotal'))}</small><div class="big">${num(r.us)} / 125</div><b>${esc(p(uk.n))}</b></div>`}
-    <h3 style="margin-block-start:16px">${ivDone?`${esc(t('ivRec'))} (${esc(p(rk.n))})`:esc(t('ivT'))}</h3>${ivDone?'':`<p class="muted" style="margin:0 0 8px">${esc(t('ivS'))}</p>`}${ivGrid(r,ivDone)}<p class="muted" id="ivneed" ${ivOk?'hidden':''}>${esc(t('ivNeed'))}</p>
-    ${ivDone?`<div id="actsbox">${actsHtml(r)}</div>${!P&&r.ok<6?`<div class="note warn" style="margin-block-start:12px">${esc(t('retryNote'))}</div>`:''}`:''}
+    ${ivDone?ivReveal(r):ivSelect(r)}
+    ${ivDone&&!P&&r.ok<6?`<div class="note warn" style="margin-block-start:12px">${esc(t('retryNote'))}</div>`:''}
     ${pendRe?`<div class="note" style="margin-block-start:12px">${esc(t('reNote'))}</div>`:''}
     <div class="row" style="margin-block-start:18px">${nextBtn}${finBtn}${!P&&!can?`<span class="muted"><bdi dir="ltr">${num(okCount())}/${num(REQ)}</bdi></span>`:''}</div></section>`;
   }
@@ -1271,8 +1305,8 @@ function reportPagesInner(){
   // page 1: summary
   inners.push(`<div class="rh"><div><div class="rh-t">${esc(t('rTitle'))}</div><div class="rh-s">${esc(t('rSub'))}</div></div><div class="rh-m">MFS</div></div>
   <h4>${esc(t('rStaff'))}</h4>
-  <div class="kv-grid">${kv(t('name'),S.name)}${kv(t('hid'),S.hid,true)}${kv(t('unit'),S.unit)}${kv(t('rWhen'),when)}${kv(t('rActive'),fmtDur(A.secs)+' '+t('rMin'))}${kv(t('cases'),num(rows.length))}</div>
-  <div class="verd ${A.pass?'pass':'fail'}"><div><div class="vt">${esc(A.pass?t('comp'):t('rev'))}</div><div style="font-size:12px">${esc(t('passTxt'))}</div></div><div class="vn"><bdi dir="ltr">${num(A.pct)}%</bdi></div></div>
+  <div class="kv-grid">${kv(t('name'),S.name)}${kv(t('hid'),S.hid,true)}${kv(t('unit'),S.unit)}${kv(t('rWhen'),when)}${kv(t('rActive'),fmtDur(A.secs)+' '+t('rMin'))}${kv(t('cases'),num(A.att))}${kv(t('goodL'),t('goodOf').replace('{a}',num(A.good)).replace('{b}',num(A.att)))}</div>
+  <div class="verd ${A.pass?'pass':'fail'}"><div><div class="vt">${esc(A.pass?t('comp'):t('rev'))}</div><div style="font-size:12px">${esc(t('passTxt'))}</div></div><div class="vn"><bdi dir="ltr">${num(A.pct)}%</bdi></div></div>${A.pass?'':`<p class="note" style="margin:8px 0">${esc(t('progTxt').replace('{a}',num(A.good)).replace('{b}',num(A.att)))}</p>`}
   <div class="tiles"><div class="tile"><div class="n"><bdi dir="ltr">${num(A.ok)}/${num(A.tot)}</bdi></div><div class="l">${esc(t('rItemsT'))}</div></div>
    <div class="tile"><div class="n"><bdi dir="ltr">${num(A.agree)}/${num(rows.length)}</bdi></div><div class="l">${esc(t('rAgree'))}</div></div>
    <div class="tile"><div class="n"><bdi dir="ltr">${fmtDur(A.secs/(rows.length||1))}</bdi></div><div class="l">${esc(t('rAvg'))}</div></div>
@@ -1329,10 +1363,14 @@ S.admKey=ls.get(AK)||'';
   if(IS_OWNER){if(ADMIN_LINK){S.view='admin';loadAdmin();}else render();}
 })();
 if(ADMIN_LINK&&SHEET_URL){S.view='admin';setTimeout(()=>{if(!IS_OWNER)loadAdmin();},0);}
-const recMsg=()=>S.rec==='unc'?t('recUnc'):S.rec==='ok'?t('recOk'):S.rec==='no'?t('recNo'):S.rec==='pending'?t('recWait'):'';
+const recMsg=()=>S.rec==='queued'?t('recQ'):S.rec==='unc'?t('recUnc'):S.rec==='ok'?t('recOk'):S.rec==='no'?t('recNo'):S.rec==='pending'?t('recWait'):'';
 function showRec(){const e=$('rec');if(e)e.textContent=recMsg();}
-async function postSheet(att,pdf){
-  const body=JSON.stringify({pdf:pdf||'',pdfName:'MorseFall_'+String(S.hid).replace(/[^\w-]+/g,'')+'_'+att.at.slice(0,10)+'.pdf',lang:S.lang,at:att.at,name:S.name,hid:S.hid,unit:S.unit,cases:att.cases,ok:att.ok,total:att.total,pct:att.pct,pass:att.pass,list:att.list});
+const QK='mfs_q';
+const qGet=()=>{try{const a=JSON.parse(ls.get(QK)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
+function qSet(a){a=a.slice(-20);try{localStorage.setItem(QK,JSON.stringify(a));}catch(e){try{localStorage.setItem(QK,JSON.stringify(a.map(b=>{try{const o=JSON.parse(b);o.pdf='';return JSON.stringify(o);}catch(x){return b;}})));}catch(x){}}}
+const qAdd=b=>qSet(qGet().concat([b]));
+async function sendBody(body){
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)throw new Error('offline');
   try{
     const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
     const j=await r.json();if(!j.ok)throw new Error(j.error||'rejected');
@@ -1342,11 +1380,42 @@ async function postSheet(att,pdf){
     throw e;
   }
 }
+let flushing=false;
+async function flushQ(){
+  if(!SHEET_URL||flushing||!qGet().length)return;
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return;
+  flushing=true;
+  try{const keep=[];for(const b of qGet()){try{await sendBody(b);}catch(e){keep.push(b);}}qSet(keep);}finally{flushing=false;}
+  if(S.rec==='queued'&&!qGet().length){S.rec='ok';showRec();}
+}
+async function postBody(o){
+  const body=JSON.stringify(o);
+  try{return await sendBody(body);}catch(e){qAdd(body);throw e;}
+}
+async function postSheet(att,pdf){
+  return postBody({pdf:pdf||'',pdfName:'MorseFall_'+String(S.hid).replace(/[^\w-]+/g,'')+'_'+att.at.slice(0,10)+'.pdf',lang:S.lang,at:att.at,name:S.name,hid:S.hid,unit:S.unit,cases:att.cases,ok:att.ok,total:att.total,pct:att.pct,pass:att.pass,list:att.list});
+}
+/* ---- certificate memory (this device) + printed flag ---- */
+const PASSK='mfs_pass';
+const passMap=()=>{try{return JSON.parse(ls.get(PASSK)||'{}')||{};}catch(e){return {};}};
+const getPass=h=>passMap()[String(h||'').trim()];
+function setPass(h,o){h=String(h||'').trim();if(!h)return;const m=passMap();m[h]=Object.assign(m[h]||{},o);ls.set(PASSK,JSON.stringify(m));}
+function savePass(){
+  if(S.prac||!S.hid||okCount()<REQ)return;
+  if(!getPass(S.hid))setPass(S.hid,{name:S.name,unit:S.unit,at:new Date().toISOString(),att:attCount(),good:okCount()});
+}
+async function markCert(){
+  const pr=getPass(S.hid)||{};if(pr.printed)return;
+  const at=new Date().toISOString();setPass(S.hid,{printed:at});
+  if(SHEET_URL){try{await postBody({lang:S.lang,at,name:S.name,hid:S.hid,unit:S.unit,cases:pr.att||0,ok:pr.good||REQ,total:pr.att||0,pct:100,pass:true,list:[{cert:1,at}]});}catch(e){}}
+  if(DB&&MYID){try{const ref=DB.doc('results/'+MYID),snap=await ref.get();if(snap.exists)await ref.set(Object.assign({},snap.data(),{certAt:at}));}catch(e){}}
+}
 async function recordResult(){
+  flushQ();
   if(S.recN===doneCount()&&(S.rec==='ok'||S.rec==='unc')){showRec();return;}
   S.rec='pending';showRec();
   const st=stats(),at=new Date().toISOString();
-  const att={at,cases:st.rows.length,ok:st.ok,total:st.tot,pct:st.pct,pass:st.pass,
+  const att={at,cases:st.att,ok:st.good,total:st.att,pct:st.pct,pass:st.pass,
     list:st.rows.slice(0,24).map(s=>({t:String(s.ti[0]).slice(0,60),us:S.res[s.id].us,ts:S.res[s.id].ts,ok:S.res[s.id].ok,iv:S.res[s.id].iv||[],rk:riskIdx(S.res[s.id].ts)})).concat([{dom:analysis().dom.map(d=>d.ok),mis:st.rows.reduce((o,sc)=>{const r=S.res[sc.id];ITEMS.forEach((_,i)=>{if(!same(i,r.ans[i],sc.a[i]))o.push(i+':'+r.ans[i]+'>'+sc.a[i]);});return o;},[]),n:st.rows.length,sid:S.sid||''}])};
   let res='no';
   if(DB&&MYID){
@@ -1362,15 +1431,16 @@ async function recordResult(){
     try{pdf=b64(await buildPdf());}catch(e){}
     try{const r=await postSheet(att,pdf);if(res!=='ok')res=r;}catch(e){}
   }
-  S.rec=res;if(res!=='no')S.recN=doneCount();
+  if(res==='no'&&qGet().length)res='queued';S.rec=res;if(res==='ok'||res==='unc')S.recN=doneCount();
   showRec();
 }
 function groupRows(rows){
   const m={};
   rows.forEach(r=>{
-    const a={at:r.at,cases:r.cases,ok:r.ok,total:r.total,pct:r.pct,pass:r.pass,list:r.list||[],pdf:r.pdf||''};
+    const a={at:r.at,cases:r.cases,ok:r.ok,total:r.total,pct:r.pass?100:r.pct,pass:r.pass,list:r.list||[],pdf:r.pdf||''};
     const g=m[r.hid]=m[r.hid]||{id:r.hid,attempts:[]};
-    g.attempts.push(a);Object.assign(g,{name:r.name,hid:r.hid,unit:normUnit(r.unit),updated:r.at,cases:r.cases,ok:r.ok,total:r.total,pct:r.pct,pass:r.pass});
+    if((a.list||[]).some(x=>x&&x.cert)){g.certAt=r.at;return;}
+    g.attempts.push(a);Object.assign(g,{name:r.name,hid:r.hid,unit:normUnit(r.unit),updated:r.at,cases:r.cases,ok:r.ok,total:r.total,pct:a.pct,pass:r.pass});
   });
   return Object.values(m).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
 }
@@ -1381,7 +1451,7 @@ async function loadAdmin(){
   try{
     if(useDb){
       const q=await DB.collection('results').get();
-      S.adm={state:'ok',rows:q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))};
+      S.adm={state:'ok',rows:q.docs.map(d=>{const o=Object.assign({id:d.id},d.data());if(o.pass)o.pct=100;(o.attempts||[]).forEach(a=>{if(a.pass)a.pct=100;});return o;}).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))};
     }else{
       if(!SHEET_URL)throw new Error('nosource');
       const r=await fetch(SHEET_URL+'?key='+encodeURIComponent(S.admKey)),j=await r.json();
@@ -1395,9 +1465,9 @@ const fmtAt=iso=>{try{return new Date(iso).toLocaleString(S.lang==='ar'?'ar-SA-u
 function admList(){
   const q=(S.admQ||'').trim().toLowerCase(),rows=(S.adm?S.adm.rows:[]).filter(r=>(!S.admU||r.unit===S.admU)&&(!q||[r.name,r.hid,r.unit].join(' ').toLowerCase().includes(q)));
   if(!rows.length)return `<p class="muted">${esc(t('noRows'))}</p>`;
-  return `<div class="paper-wrap"><table class="tbl"><thead><tr><th>${esc(t('name'))}</th><th>${esc(t('hid'))}</th><th>${esc(t('unit'))}</th><th>${esc(t('last'))}</th><th>${esc(t('cases'))}</th><th>${esc(t('overall'))}</th><th>${esc(t('result'))}</th><th>${esc(t('attempts'))}</th></tr></thead><tbody>`+
+  return `<div class="paper-wrap"><table class="tbl"><thead><tr><th>${esc(t('name'))}</th><th>${esc(t('hid'))}</th><th>${esc(t('unit'))}</th><th>${esc(t('last'))}</th><th>${esc(t('admAtt'))}</th><th>${esc(t('overall'))}</th><th>${esc(t('result'))}</th><th>${esc(t('attempts'))}</th><th>${esc(t('certCol'))}</th></tr></thead><tbody>`+
   rows.map(r=>`<tr><td>${esc(r.name||'')}</td><td dir="ltr" style="text-align:start">${esc(r.hid||'')}</td><td>${esc(r.unit||'')}</td><td>${esc(fmtAt(r.updated))}</td><td>${num(r.cases||0)}</td><td><b>${num(r.pct||0)}%</b> <small class="muted">(${num(r.ok||0)}/${num(r.total||0)})</small></td><td><span class="tag ${r.pass?'ok':'no'}">${esc(r.pass?t('comp'):t('rev'))}</span></td>
-   <td><details class="gl"><summary>${num(sessN(r.attempts||[]))}</summary>${(r.attempts||[]).slice().reverse().map(a=>`<p><b>${esc(fmtAt(a.at))}</b>: ${num(a.pct)}% · ${num(a.cases)} ${esc(t('scen'))}${/^https:\/\//.test(a.pdf||'')?` · <a href="${esc(a.pdf)}" target="_blank" rel="noopener">PDF</a>`:''}<br><small class="muted">${(a.list||[]).filter(x=>x&&x.t!==undefined).map(x=>esc(x.t)+' ('+num(x.us)+'/'+num(x.ts)+')').join(' · ')}</small></p>`).join('')}</details></td></tr>`).join('')+`</tbody></table></div>`;
+   <td><details class="gl"><summary>${num(sessN(r.attempts||[]))}</summary>${(r.attempts||[]).slice().reverse().map(a=>`<p><b>${esc(fmtAt(a.at))}</b>: ${num(a.pct)}% · ${num(a.cases)} ${esc(t('scen'))}${/^https:\/\//.test(a.pdf||'')?` · <a href="${esc(a.pdf)}" target="_blank" rel="noopener">PDF</a>`:''}<br><small class="muted">${(a.list||[]).filter(x=>x&&x.t!==undefined).map(x=>esc(x.t)+' ('+num(x.us)+'/'+num(x.ts)+')').join(' · ')}</small></p>`).join('')}</details></td><td>${r.pass?(r.certAt?'✓ '+esc(fmtAt(r.certAt)):'✗'):'-'}</td></tr>`).join('')+`</tbody></table></div>`;
 }
 
 const sidOf=a=>{const d=(a.list||[]).find(x=>x&&x.sid!==undefined);return d&&d.sid?d.sid:'at'+a.at;};
@@ -1412,11 +1482,11 @@ function admSum(){
   at.forEach(a=>{const d=(a.list||[]).find(x=>x&&x.dom);if(d){withDom++;d.dom.forEach((o,i)=>{if(dom[i]){dom[i].ok+=o;dom[i].n+=d.n;}});}});
   const mis={};at.forEach(a=>{const d=(a.list||[]).find(x=>x&&x.dom);if(d&&Array.isArray(d.mis))d.mis.forEach(k=>mis[k]=(mis[k]||0)+1);});
   const topMis=Object.entries(mis).sort((x,y)=>y[1]-x[1]).slice(0,6).map(([k,n])=>{const [i,rest]=k.split(':'),[g,c]=rest.split('>');return {i:+i,g:+g,c:+c,n};});
-  const ivc={};at.forEach(a=>(a.list||[]).forEach(e=>{if(e&&Array.isArray(e.iv)&&e.rk!==undefined)IVL.forEach(x=>{if(e.rk>=x[1]){const o=ivc[x[0]]=ivc[x[0]]||{n:0,c:0};o.n++;if(e.iv.includes(x[0]))o.c++;}});}));
-  const ivs=Object.entries(ivc).map(([c,o])=>({c,n:o.n,pct:Math.round(o.c/o.n*100)})).sort((x,y)=>x.pct-y.pct).slice(0,5);
+  const certPend=(S.adm?S.adm.rows:[]).filter(r=>r.pass&&!r.certAt&&(!S.admU||normUnit(r.unit)===S.admU));
+  const avgAtt=passed.length?Math.round(passed.reduce((x,a)=>x+(+a.cases||0),0)/passed.length*10)/10:null;
   const by={};all.forEach(a=>(by[a.hid]=by[a.hid]||[]).push(a));
   const tries=[];Object.values(by).forEach(l=>{const ss=[];l.forEach(a=>{if(!ss.includes(sidOf(a)))ss.push(sidOf(a));});const k=ss.findIndex(id=>l.some(a=>sidOf(a)===id&&a.pass));if(k>=0)tries.push(k+1);});
-  return {at,staff,passed,failed,topMis,ivs,dom:dom.map((d,i)=>({i,pct:d.n?Math.round(d.ok/d.n*100):null})),withDom,
+  return {at,staff,passed,failed,topMis,certPend,avgAtt,dom:dom.map((d,i)=>({i,pct:d.n?Math.round(d.ok/d.n*100):null})),withDom,
     avgTry:tries.length?Math.round(tries.reduce((x,y)=>x+y,0)/tries.length*10)/10:null,
     avgPct:at.length?Math.round(at.reduce((x,a)=>x+(+a.pct||0),0)/at.length):0,
     rate:staff.length?Math.round(passed.length/staff.length*100):0};
@@ -1425,28 +1495,28 @@ const admPer=()=>({1:t('pToday'),7:t('p7'),30:t('p30'),0:t('pAll')}[S.admP]);
 function admText(){
   const m=admSum(),w=m.dom.filter(d=>d.pct!==null).sort((a,b)=>a.pct-b.pct).slice(0,3);
   let x=`*${t('waHead')}*\n${admPer()} · ${fmtDate()}\n`;
-  x+=`${t('kStaff')}: ${m.staff.length}\n${t('kPass')}: ${m.passed.length}\n${t('kFail')}: ${m.failed.length}\n${t('kRate')}: ${m.rate}%\n${t('kAvg')}: ${m.avgPct}%\n`;
+  x+=`${t('kStaff')}: ${m.staff.length}\n${t('kPass')}: ${m.passed.length}\n${t('kFail')}: ${m.failed.length}\n${t('kRate')}: ${m.rate}%\n${t('kAvg')}: ${m.avgPct}%\n${t('kAtt')}: ${m.avgAtt===null?'-':m.avgAtt}\n${t('certPend')}: ${m.certPend.length}\n`;
   if(w.length)x+=`\n${t('waAcc')}:\n`+w.map(d=>`- ${p(ITEMS[d.i].q)}: ${d.pct}%`).join('\n')+'\n';
   if(m.topMis.length)x+=`\n${t('commonErr')}:\n`+m.topMis.slice(0,3).map(y=>`- ${p(ITEMS[y.i].q)}: ${p(ITEMS[y.i].o[y.g])} / ${p(ITEMS[y.i].o[y.c])} (${y.n})`).join('\n')+'\n';
-  if(m.failed.length)x+=`\n${t('kFail')}:\n`+m.failed.slice(0,15).map(a=>`- ${a.name} (${a.hid}) ${a.unit||''}: ${a.pct}%`).join('\n')+(m.failed.length>15?`\n+${m.failed.length-15}`:'')+'\n';
+  if(m.failed.length)x+=`\n${t('kFail')}:\n`+m.failed.slice(0,15).map(a=>`- ${a.name} (${a.hid}) ${a.unit||''}: ${a.cases||0} ${t('admAtt')}`).join('\n')+(m.failed.length>15?`\n+${m.failed.length-15}`:'')+'\n';
   return x;
 }
 function admSumHtml(){
   const m=admSum(),per=[[1,'pToday'],[7,'p7'],[30,'p30'],[0,'pAll']];
   const ib=m.dom.slice().sort((a,b)=>(a.pct===null)-(b.pct===null)||a.pct-b.pct);
   return `<div class="seg" role="group" style="margin-block:6px 0">${per.map(([v,k])=>`<button data-act="admp" data-v="${v}" aria-pressed="${S.admP===v}">${esc(t(k))}</button>`).join('')}</div>
-  ${m.at.length?`<div class="kpis"><div class="kpi"><small>${esc(t('kStaff'))}</small><b>${num(m.staff.length)}</b></div><div class="kpi"><small>${esc(t('kPass'))}</small><b style="color:var(--good)">${num(m.passed.length)}</b></div><div class="kpi"><small>${esc(t('kFail'))}</small><b style="color:var(--bad)">${num(m.failed.length)}</b></div><div class="kpi"><small>${esc(t('kRate'))}</small><b><bdi dir="ltr">${num(m.rate)}%</bdi></b></div><div class="kpi"><small>${esc(t('kAvg'))}</small><b><bdi dir="ltr">${num(m.avgPct)}%</bdi></b></div><div class="kpi"><small>${esc(t('kTry'))}</small><b>${m.avgTry===null?'-':num(m.avgTry)}</b></div></div>
+  ${m.at.length?`<div class="kpis"><div class="kpi"><small>${esc(t('kStaff'))}</small><b>${num(m.staff.length)}</b></div><div class="kpi"><small>${esc(t('kPass'))}</small><b style="color:var(--good)">${num(m.passed.length)}</b></div><div class="kpi"><small>${esc(t('kFail'))}</small><b style="color:var(--bad)">${num(m.failed.length)}</b></div><div class="kpi"><small>${esc(t('kRate'))}</small><b><bdi dir="ltr">${num(m.rate)}%</bdi></b></div><div class="kpi"><small>${esc(t('kAvg'))}</small><b><bdi dir="ltr">${num(m.avgPct)}%</bdi></b></div><div class="kpi"><small>${esc(t('kTry'))}</small><b>${m.avgTry===null?'-':num(m.avgTry)}</b></div><div class="kpi"><small>${esc(t('kAtt'))}</small><b>${m.avgAtt===null?'-':num(m.avgAtt)}</b></div></div>
   <h3 style="margin:8px 0 4px">${esc(t('wkItems'))}</h3>${m.withDom?ib.map(d=>d.pct===null?'':`<div class="ib"><div>${num(d.i+1)}. ${esc(p(ITEMS[d.i].q))}</div><div class="tr"><i class="${d.pct<60?'w':d.pct<80?'m':''}" style="width:${d.pct}%"></i></div><div class="num"><bdi dir="ltr">${num(d.pct)}%</bdi></div></div>`).join(''):`<p class="muted">${esc(t('noItemData'))}</p>`}
   <h3 style="margin:14px 0 4px">${esc(t('commonErr'))}</h3>${m.topMis.length?`<ul class="act">${m.topMis.map(x=>`<li><b>${num(x.i+1)}. ${esc(p(ITEMS[x.i].q))}</b>: ${esc(t('chose'))} «${esc(p(ITEMS[x.i].o[x.g]))}» ${esc(t('instead'))} «${esc(p(ITEMS[x.i].o[x.c]))}» <small class="muted">(×<bdi dir="ltr">${num(x.n)}</bdi>)</small></li>`).join('')}</ul>`:`<p class="muted">${esc(t('noErrData'))}</p>`}
-  <h3 style="margin:14px 0 4px">${esc(t('admIv'))}</h3>${m.ivs.length?`<ul class="act">${m.ivs.map(x=>{const o=IVL.find(y=>y[0]===x.c);return `<li>${esc(p(o[2]))} <small class="muted">(<bdi dir="ltr">${num(x.pct)}%</bdi>)</small></li>`;}).join('')}</ul>`:`<p class="muted">${esc(t('noErrData'))}</p>`}
-  <h3 style="margin:14px 0 4px">${esc(t('failList'))}</h3>${m.failed.length?`<ul class="act">${m.failed.map(a=>`<li>${esc(a.name||'')} <small class="muted">(${esc(a.hid||'')} · ${esc(a.unit||'')}) · <bdi dir="ltr">${num(a.pct)}%</bdi></small></li>`).join('')}</ul>`:`<p class="muted">${esc(t('noneYet'))}</p>`}
+  <h3 style="margin:14px 0 4px">${esc(t('certPend'))}</h3>${m.certPend.length?`<ul class="act">${m.certPend.map(a=>`<li>${esc(a.name||'')} <small class="muted">(${esc(a.hid||'')} · ${esc(a.unit||'')})</small></li>`).join('')}</ul>`:`<p class="muted">${esc(t('noneYet'))}</p>`}
+  <h3 style="margin:14px 0 4px">${esc(t('failList'))}</h3>${m.failed.length?`<ul class="act">${m.failed.map(a=>`<li>${esc(a.name||'')} <small class="muted">(${esc(a.hid||'')} · ${esc(a.unit||'')}) · ${num(a.cases||0)} ${esc(t('admAtt'))}</small></li>`).join('')}</ul>`:`<p class="muted">${esc(t('noneYet'))}</p>`}
   <div class="row" style="margin-block-start:14px"><button class="btn" data-act="wa">${esc(t('wa'))}</button><button class="btn ghost" data-act="cpy">${esc(t('cp'))}</button></div>`:`<p class="muted">${esc(t('noPeriod'))}</p>`}`;
 }
 
 Object.assign(TXT,{
  disc:['Hospital policy: NUR-017 (Rev-6)','سياسة المستشفى: NUR-017 (Rev-6)'],
- mTitle:['Well done: 6 correct scenarios','أحسنت: 6 سيناريوهات صحيحة'],
- mBody:['You completed 6 correct scenarios. Finish now to get your results and your certificate. You can also continue with more scenarios for extra practice. This is optional.','أكملت 6 سيناريوهات صحيحة. أنهِ الآن لتحصل على نتائجك وشهادتك. ويمكنك المتابعة بسيناريوهات إضافية للتدريب، وهذا اختياري.'],
+ mTitle:['Congratulations! Print your certificate','مبروك! اطبع شهادتك'],
+ mBody:['You completed 6 correct scenarios and passed with 100%. Print your certificate now, or choose Later and print it from the banner at the top of the page.','أكملت 6 سيناريوهات صحيحة ونجحت بنسبة 100%. اطبع شهادتك الآن، أو اختر لاحقًا واطبعها من الشريط أعلى الصفحة.'],
  mTime:['Time limit: {A} minutes in total.','الوقت المحدد: {A} دقيقة في المجموع.'],
  reqLv:['Get 6 correct scenarios to finish. After a mistake you get another scenario.','احصل على 6 سيناريوهات صحيحة لتنهي. بعد أي خطأ تحصل على سيناريو آخر.'],
  prog:['correct scenarios (6 needed)','سيناريوهات صحيحة (المطلوب 6)'],
@@ -1457,9 +1527,10 @@ Object.assign(TXT,{
  retryNote:['This scenario does not count because not every item was correct. You will get another scenario at the same risk level.','هذا السيناريو لا يُحتسب لأن بعض البنود لم تكن صحيحة. ستحصل على سيناريو آخر بمستوى الخطر نفسه.'],
  ivPlus1:['Plus all Low Risk interventions','بالإضافة إلى كل تدخلات الخطر المنخفض'],
  ivPlus2:['Plus all Low and Moderate Risk interventions','بالإضافة إلى كل تدخلات الخطر المنخفض والمتوسط'],
- ivMis:['Your mistakes: selected but not required','أخطاؤك: اخترتها وليست مطلوبة'],
- ivNoMis:['No mistakes in your selection.','لا أخطاء في اختيارك.'],
- ivSum:['Your choices: {a} correct, {b} not required.','اختياراتك: {a} صحيحة و{b} غير مطلوبة.']
+ goodL:['Correct scenarios','السيناريوهات الصحيحة'],goodOf:['{a} correct out of {b} attempted','{a} صحيحة من أصل {b} محاولة'],progTxt:['Progress: {a} of 6 correct scenarios, {b} attempted.','التقدم: {a} من 6 سيناريوهات صحيحة، {b} محاولة.'],
+ admAtt:['Scenarios attempted','السيناريوهات المحاولة'],kAtt:['Avg. scenarios attempted','متوسط السيناريوهات المحاولة'],certPend:['Passed, certificate not printed','نجحوا ولم يطبعوا الشهادة'],certCol:['Certificate','الشهادة'],
+ recQ:['Saved on this device. It will be sent automatically when the connection is back.','حُفظت على هذا الجهاز وستُرسل تلقائيًا عند عودة الاتصال.'],
+ mPrint:['Print now','اطبع الآن'],mLater:['Later','لاحقًا'],banT:['Your certificate is ready','شهادتك جاهزة'],banBtn:['Print certificate','اطبع الشهادة'],myCert:['My certificate','شهادتي']
 });
 
 const SERVICES=[
@@ -1508,8 +1579,8 @@ async function saveAdmin(){
   try{
     const dl=await getSaver();
     const X=window.XLSX,wb=X.utils.book_new(),rows=S.adm.rows;
-    const a1=[[t('name'),t('hid'),t('unit'),t('last'),t('cases'),t('overall'),t('result'),t('attempts')]].concat(rows.map(r=>[r.name,r.hid,r.unit,fmtAt(r.updated),r.cases,r.pct+'%',r.pass?'PASS':'NOT YET PASSED',sessN(r.attempts||[])]));
-    const w1=X.utils.aoa_to_sheet(a1);w1['!cols']=[{wch:28},{wch:14},{wch:26},{wch:22},{wch:12},{wch:12},{wch:18},{wch:10}];
+    const a1=[[t('name'),t('hid'),t('unit'),t('last'),t('admAtt'),t('overall'),t('result'),t('attempts'),t('certCol')]].concat(rows.map(r=>[r.name,r.hid,r.unit,fmtAt(r.updated),r.cases,r.pct+'%',r.pass?'PASS':'NOT YET PASSED',sessN(r.attempts||[]),r.pass?(r.certAt?fmtAt(r.certAt):'NOT PRINTED'):'-']));
+    const w1=X.utils.aoa_to_sheet(a1);w1['!cols']=[{wch:28},{wch:14},{wch:26},{wch:22},{wch:12},{wch:12},{wch:18},{wch:10},{wch:22}];
     const a2=[[t('name'),t('hid'),t('unit'),t('date'),t('cases'),t('overall'),t('result'),t('scen')]];
     rows.forEach(r=>(r.attempts||[]).forEach(a=>a2.push([r.name,r.hid,r.unit,fmtAt(a.at),a.cases,a.pct+'%',a.pass?'PASS':'NOT YET PASSED',(a.list||[]).filter(x=>x&&x.t!==undefined).map(x=>x.t+' ('+x.us+'/'+x.ts+')').join(' | ')])));
     const w2=X.utils.aoa_to_sheet(a2);w2['!cols']=[{wch:28},{wch:14},{wch:26},{wch:22},{wch:12},{wch:12},{wch:18},{wch:80}];
@@ -1539,7 +1610,7 @@ function render(){
   $('app').dir=S.lang==='ar'?'rtl':'ltr';
   document.documentElement.lang=S.lang;
   const v=S.view==='start'?vStart():S.view==='how'?vHow():S.view==='gate'?vHow(true):S.view==='prac'?vPrac():S.view==='pracend'?vPracEnd():S.view==='timeup'?vTimeup():S.view==='hub'?vHub():S.view==='play'?vPlay():S.view==='admin'?vAdmin():vReport();
-  $('root').innerHTML=topBar()+v+foot()+(S.modal?modalHtml():'')+(S.confirm?confirmHtml():'');
+  savePass();$('root').innerHTML=topBar()+bannerHtml()+v+foot()+(S.modal?modalHtml():'')+(S.confirm?confirmHtml():'');
   if(S.modal){const mc=$('m-cont');if(mc)mc.focus();}
   if(S.confirm){const mc=$('cf-stay');if(mc)mc.focus();}
   if(S.view==='gate')updGate();
@@ -1566,7 +1637,8 @@ document.addEventListener('change',e=>{
   if(e.target.id==='pr-n'){PCFG.n=+e.target.value;return;}
   if(e.target.id==='in-unit'){S.uSel=e.target.value;S.unit=S.uSel==='OTHER'?(S.uOther||'').trim():S.uSel;render();return;}
   if(e.target.id==='adm-u'){S.admU=e.target.value;render();return;}
-  if(e.target.matches('input[data-iv]')){const r=S.res[S.cur];if(r){const set=new Set(r.iv||[]);if(e.target.checked)set.add(e.target.value);else set.delete(e.target.value);r.iv=[...set];if(!S.prac)persist();const ok=r.iv.length>0;document.querySelectorAll('[data-neediv]').forEach(b=>b.disabled=!ok);const hn=$('ivneed');if(hn)hn.hidden=ok;}return;}
+  if(e.target.matches('input[data-iv]')){const r=S.res[S.cur];if(r){const set=new Set(r.iv||[]);if(e.target.checked)set.add(e.target.value);else set.delete(e.target.value);r.iv=[...set];if(!S.prac)persist();}return;}
+  if(e.target.matches('input[data-red]')){const r=S.res[S.cur];if(r){r.red=e.target.checked;r.redAt=r.red?Date.now():0;if(!S.prac)persist();redSync(r);}return;}
   if(e.target.matches('input[type=radio][data-q]')){S.draft[+e.target.dataset.q]=+e.target.value;syncSubmit();}
 });
 document.addEventListener('click',e=>{
@@ -1588,9 +1660,9 @@ document.addEventListener('click',e=>{
   else if(a==='hgo')goHome();
   else if(a==='how'){S.back=S.view;go('how');}
   else if(a==='howback')go(S.back&&S.back!=='how'?S.back:'start');
-  else if(a==='ivshow'){const r=S.res[S.cur];if(r&&r.iv&&r.iv.length){r.ivShown=true;if(!S.prac)persist();render();const ab=$('actsbox');if(ab)ab.scrollIntoView({block:'center'});}}
+  else if(a==='ivshow'){const r=S.res[S.cur];if(!r)return;if(!redReady(r)){const al=$('ivalert');if(al){al.textContent=t(r.red?'ivRedWait':'ivRedMsg');al.hidden=false;al.scrollIntoView({block:'center'});}return;}r.ivShown=true;if(!S.prac)persist();render();const ab=$('fbk');if(ab)ab.scrollIntoView({block:'start'});}
   else if(a==='next'){if(S.prac)nextPrac();else advance();}
-  else if(a==='mcont'){S.modal=false;S.seen6=true;S.ext=true;nextCase();}
+  else if(a==='mlater'){S.modal=false;S.seen6=true;S.ext=true;nextCase();}
   else if(a==='prac'){S.view='prac';render();window.scrollTo(0,0);}
   else if(a==='plv'){PCFG.lv=+v;render();}
   else if(a==='pall'){PCFG.risks=[0,1,2];render();}
@@ -1598,7 +1670,8 @@ document.addEventListener('click',e=>{
   else if(a==='pexit')leavePrac('start');
   else if(a==='pend')go('pracend');
   else if(a==='cert')saveFile('cert');
-  else if(a==='mfin'){S.modal=false;S.seen6=true;go('report');recordResult();}
+  else if(a==='mprint'||a==='bprint'){S.modal=false;S.seen6=true;go('report');recordResult();setTimeout(()=>saveFile('cert'),80);}
+  else if(a==='mycert'){saveFile('cert');}
   else if(a==='retake')retakeTest();
   else if(a==='hub')go('hub');
   else if(a==='home')goHome();
@@ -1618,7 +1691,7 @@ function buildXlsx(){
   const st=stats(),X=window.XLSX,wb=X.utils.book_new(),ar=S.lang==='ar';
   const sum=[[t('title')],[t('by')],[],
    [t('name'),S.name],[t('hid'),S.hid],[t('unit'),S.unit],[t('date'),fmtDate()],[],
-   [t('cases'),st.rows.length],[t('items'),st.ok+' / '+st.tot],[t('overall'),st.pct+'%'],[t('rActive'),fmtDur(analysis().secs)+' '+t('rMin')],[t('passTxt')],[t('result'),st.pass?'PASS - '+t('comp'):'NOT YET PASSED - '+t('rev')]];
+   [t('cases'),st.att],[t('goodL'),t('goodOf').replace('{a}',st.good).replace('{b}',st.att)],[t('items'),st.ok+' / '+st.tot],[t('overall'),st.pct+'%'],[t('rActive'),fmtDur(analysis().secs)+' '+t('rMin')],[t('passTxt')],[t('result'),st.pass?'PASS - '+t('comp'):'NOT YET PASSED - '+t('rev')]];
   const w1=X.utils.aoa_to_sheet(sum);w1['!cols']=[{wch:28},{wch:46}];
   const h2=['#',t('scen'),t('items'),t('yS'),t('cS'),t('match')+' ('+t('yS')+')',t('match')+' ('+t('cS')+')','Risk match',t('ivT')];
   const r2=st.rows.map((s,i)=>{const r=S.res[s.id];return [i+1,p(s.ti),r.ok+'/6',r.us,r.ts,p(RISK[riskIdx(r.us)].n),p(RISK[riskIdx(r.ts)].n),r.riskOk?'✓':'✗',(r.iv||[]).map(c=>{const o=IVL.find(x=>x[0]===c);return o?p(o[2]):c;}).join('; ')];});
@@ -1648,21 +1721,21 @@ async function buildPdf(){
   return pdf.output('arraybuffer');
 }
 
-function certHtml(){
+function certHtml(o){
   S.latin=true;
   try{
-    const st=stats(),dir=S.lang==='ar'?'rtl':'ltr';
+    const st=stats(),dir=S.lang==='ar'?'rtl':'ltr',C=Object.assign({name:S.name,hid:S.hid,unit:S.unit,at:''},o||{});
     return `<div class="cert" dir="${dir}"><div class="cert-in"><img src="${LOGO}" alt="" class="cert-logo"><div class="cert-org">NURSING EDUCATION &amp; STAFF DEVELOPMENT</div><div class="cert-org2">NURSING DEPARTMENT</div>
-    <h1>${esc(t('certT'))}</h1><p class="c1">${esc(t('certA'))}</p><div class="cname">${esc(S.name)}</div>
-    <p class="c1"><bdi dir="ltr">ID ${esc(S.hid)}</bdi> · ${esc(S.unit)}</p><p class="c2">${esc(t('certB')).replace('100%','<bdi dir="ltr">100%</bdi>')}</p>
-    <p class="c1">${esc(t('certD'))}: <bdi dir="ltr">${num(st.rows.length)}</bdi> · ${esc(t('overall'))}: <bdi dir="ltr">${num(st.pct)}%</bdi></p>
-    <div class="csig"><div><div class="ln"></div>${esc(t('certE'))}: ${esc(fmtDate())}</div><div><div class="ln"></div>${esc(t('certF'))} · ${esc(t('certC'))}</div></div>
+    <h1>${esc(t('certT'))}</h1><p class="c1">${esc(t('certA'))}</p><div class="cname">${esc(C.name)}</div>
+    <p class="c1"><bdi dir="ltr">ID ${esc(C.hid)}</bdi> · ${esc(C.unit)}</p><p class="c2">${esc(t('certB')).replace('100%','<bdi dir="ltr">100%</bdi>')}</p>
+    <p class="c1">${esc(t('overall'))}: <bdi dir="ltr">${num(100)}%</bdi></p>
+    <div class="csig"><div><div class="ln"></div>${esc(t('certE'))}: ${esc(fmtDate(C.at))}</div><div><div class="ln"></div>${esc(t('certF'))} · ${esc(t('certC'))}</div></div>
     <div class="cfoot">${esc(t('by'))}</div></div></div>`;
   }finally{S.latin=false;}
 }
-async function buildCert(){
+async function buildCert(o){
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-  const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;width:1123px;height:794px';box.innerHTML=certHtml();document.body.appendChild(box);
+  const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;width:1123px;height:794px';box.innerHTML=certHtml(o);document.body.appendChild(box);
   const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'l'});
   try{const canvas=await html2canvas(box.firstElementChild,{scale:2,backgroundColor:'#ffffff'});pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',0,0,297,210);}finally{box.remove();}
   return pdf.output('arraybuffer');
@@ -1673,22 +1746,24 @@ async function getSaver(){
   if(dl)return dl;
   return {save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);return {status:'saved'};}};
 }
+function myCertInfo(){const q=getPass(S.hid)||{};return {name:q.name||S.name,hid:S.hid,unit:q.unit||S.unit,at:q.at||''};}
 async function saveFile(kind){
-  const btn=$(kind==='xlsx'?'xls':kind==='cert'?'cert':'pdf'),msg=$('msg');
+  const btn=$(kind==='xlsx'?'xls':kind==='cert'?'cert':'pdf')||{},msg=$('msg');
   const say=m=>{S.msg=m;if(msg)msg.textContent=m;};
   btn.disabled=true;say(t('prep'));
   try{
     const dl=await getSaver();
     const safe=String(S.hid).replace(/[^\w-]+/g,'')||'staff';
-    const data=kind==='xlsx'?buildXlsx():kind==='cert'?await buildCert():await buildPdf();
+    const data=kind==='xlsx'?buildXlsx():kind==='cert'?await buildCert(S.view==='report'?{at:(getPass(S.hid)||{}).at||''}:myCertInfo()):await buildPdf();
     await dl.save({filename:kind==='cert'?`MorseFall_Certificate_${safe}.pdf`:`MorseFall_Results_${safe}.${kind}`,data});
-    say(t('saved'));
+    say(t('saved'));if(kind==='cert')markCert();
   }catch(err){
     say(err&&err.code==='declined'?t('declined'):(err&&err.code==='unavailable'?t('noDl'):t('err')));
   }
   btn.disabled=false;
 }
 render();
+try{window.addEventListener('online',flushQ);setTimeout(flushQ,1500);}catch(e){}
 
 </script>
 
