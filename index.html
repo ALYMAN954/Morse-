@@ -234,16 +234,22 @@ details.faq{border-top:1px solid var(--line);padding-block:8px}details.faq summa
 .celeb{text-align:center}.celeb .trophy{font-size:56px;line-height:1}.celeb .btn.big{font-size:1.15em;padding:14px 26px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cbanner{background:#10301a;color:#c8f0d0;border-color:#4caf50}}
 :root[data-theme=dark] .cbanner{background:#10301a;color:#c8f0d0;border-color:#4caf50}
+.cvp{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#000;aspect-ratio:400/240}
+.cstage{width:100%;height:100%;transform-origin:0 0;transition:transform 1.6s ease-in-out}.cstage svg.sv{display:block;width:100%;height:100%;border:0!important;border-radius:0!important}
+.csub{position:absolute;inset:auto 0 0 0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-weight:600;font-size:14.5px;line-height:1.5;opacity:0}.csub.on{animation:csin .7s forwards}
+@keyframes csin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cbar{height:5px;background:var(--line);border-radius:3px;margin-block-start:8px;overflow:hidden}.cbar i{display:block;height:100%;width:0;background:var(--accent,#0e6a65)}
+.clipbtn{margin-block-start:10px}
 .btn.dis{opacity:.45;cursor:not-allowed}
 .redbox{margin-block:16px 6px;border:3px solid #c62828;background:#fdecea;color:#7a0c0c;border-radius:12px;padding:16px 18px}
 .redchk{display:flex;gap:14px;align-items:flex-start;cursor:pointer}.redchk input{width:28px;height:28px;flex:none;accent-color:#c62828;margin-top:4px}
-.rbody{display:block;flex:1;min-width:0}.rt{display:flex;flex-direction:column;gap:2px;font-size:1.3em;font-weight:800;color:#b71c1c}
-.rul{margin:10px 0 0;padding-inline-start:0;list-style:none;display:flex;flex-direction:column;gap:10px}.rul li{display:flex;flex-direction:column;gap:2px;font-size:1.08em;font-weight:600;border-block-start:1px solid #e8a9a4;padding-block-start:8px}
+.rbody{display:block;flex:1;min-width:0}.rtt{display:block;font-size:1.12em;font-weight:800;color:#b71c1c}
+.rul{margin:10px 0 0;padding-inline-start:0;list-style:none;display:flex;flex-direction:column;gap:10px}.rul li{display:flex;flex-direction:column;gap:2px;font-size:.95em;font-weight:600;border-block-start:1px solid #e8a9a4;padding-block-start:8px}
 .rl[lang=ar]{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}.redhint{margin:12px 0 0;font-size:.95em;font-weight:700;color:#8e1111}
 .redbox.ro{opacity:1}
 :root[data-theme=dark] .redbox,:root:not([data-theme=light]) .redbox{}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .redbox{background:#3a1414;color:#ffd7d3;border-color:#ef5350}:root:not([data-theme=light]) .rt{color:#ff8a80}:root:not([data-theme=light]) .redhint{color:#ffab9f}}
-:root[data-theme=dark] .redbox{background:#3a1414;color:#ffd7d3;border-color:#ef5350}:root[data-theme=dark] .rt{color:#ff8a80}:root[data-theme=dark] .redhint{color:#ffab9f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .redbox{background:#3a1414;color:#ffd7d3;border-color:#ef5350}:root:not([data-theme=light]) .rtt{color:#ff8a80}:root:not([data-theme=light]) .redhint{color:#ffab9f}}
+:root[data-theme=dark] .redbox{background:#3a1414;color:#ffd7d3;border-color:#ef5350}:root[data-theme=dark] .rtt{color:#ff8a80}:root[data-theme=dark] .redhint{color:#ffab9f}
 .cert{width:1123px;height:794px;background:#fff;padding:26px;font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;color:#14262d}
 .cert-in{height:100%;border:6px double #b38a3e;border-radius:6px;padding:26px 60px;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center}
 .cert-logo{width:300px;height:auto}.cert-org{color:#1fa9ad;font-weight:800;letter-spacing:.08em;font-size:19px;margin-top:6px}.cert-org2{color:#b38a3e;font-weight:800;letter-spacing:.16em;font-size:16px}
@@ -1225,8 +1231,8 @@ function ivLevel(lv,sel,done){
 }
 /* the fixed red mandatory item: always English + Arabic, large */
 function redHtml(r,must){
-  const bl=x=>`<span class="rl" lang="en" dir="ltr">${esc(x[0])}</span><span class="rl" lang="ar" dir="rtl">${esc(x[1])}</span>`;
-  return `<div class="redbox${must?'':' ro'}"><label class="redchk">${must?`<input type="checkbox" data-red ${r.red?'checked':''}>`:'<b class="ck" aria-hidden="true">✓</b>'}<span class="rbody"><span class="rt"><span lang="en" dir="ltr">${esc(RED[2][0])}</span><span lang="ar" dir="rtl">${esc(RED[2][1])}</span></span>
+  const bl=x=>`<span class="rl" lang="en" dir="ltr">${esc(x[0])}</span>`;
+  return `<div class="redbox${must?'':' ro'}"><label class="redchk">${must?`<input type="checkbox" data-red ${r.red?'checked':''}>`:'<b class="ck" aria-hidden="true">✓</b>'}<span class="rbody" dir="ltr" style="text-align:left"><span class="rtt" lang="en" dir="ltr">${esc(RED[2][0])}</span>
   <ul class="rul">${RED[3].map(d=>`<li>${bl(d)}</li>`).join('')}</ul></span></label>${must?`<p class="redhint">${esc(t('ivRedHint'))}</p>`:''}</div>`;
 }
 const redReady=r=>!!(r&&r.red&&r.redAt&&Date.now()-r.redAt>=RED_MS);
@@ -1238,13 +1244,61 @@ function ivReveal(r){
   const lu=riskIdx(r.us),lc=riskIdx(r.ts);
   return `<h3 style="margin-block-start:16px">${esc(t('ivRec'))} (${esc(p(RISK[lc].n))})</h3>${lu!==lc?ivLevel(lc,new Set(),true):''}${redHtml(r,false)}<div class="note" style="margin-block-start:10px"><b>${esc(t('ivPol'))}</b></div>`;
 }
+/* focus point (x,y in 400x240 scene units) and zoom for item i of a case */
+function clipFocus(sc,i){
+  const pr=sc.sc.props||[],has=k=>pr.includes(k),pose=sc.sc.pose,px=has('furn')?150:190;
+  const nx=pose==='lie'?352:pose==='wc'?290:has('wet')?345:has('furn')?300:310;
+  const bub=has('bubbleQ')||has('bubbleX');
+  if(pose==='lie'){
+    return [has('fallbubble')?[290,72,1.4]:[80,125,1.9],[120,125,1.6],[170,140,1.7],has('iv')?[250,140,1.5]:[174,135,1.9],[240,150,1.7],has('nurse')?[300,115,1.4]:[130,110,1.5]][i];
+  }
+  if(pose==='wc'){
+    return [has('fallbubble')?[105,72,1.35]:[px,100,1.9],[px,100,1.6],[px,150,1.7],has('iv')?[155,135,1.7]:[px,135,1.9],[px,170,1.7],has('nurse')?[(px+nx)/2,115,1.5]:[px,100,1.8]][i];
+  }
+  const ax=has('walker')?px-33:px+(has('cane')?32:has('furn')?42:-10),aid=has('walker')||has('cane')||has('furn');
+  return [
+    has('fallbubble')?[105,72,1.35]:[px,90,2],
+    [px,105,1.7],
+    aid?[px+(has('walker')?0:has('cane')?20:25),135,1.9]:[px,150,1.6],
+    has('iv')?[(px+(has('bed')?124:112))/2-8,135,1.7]:[px-20,135,2],
+    has('wet')?[px+30,185,1.6]:[px,190,2],
+    bub?[px+30,95,1.8]:has('nurse')?[(px+nx)/2,115,1.5]:[px,100,1.8]
+  ][i];
+}
+const clipParts=sc=>sc.pt||sc.parts||null;
+const clipOk=sc=>!!(sc&&sc.sc&&clipParts(sc)&&clipParts(sc).length===6&&sc.in);
+function clipTr(x,y,z){
+  const cx=Math.min(100-50/z,Math.max(50/z,x/4)),cy=Math.min(100-50/z,Math.max(50/z,y/2.4+9/z));
+  return 'scale('+z+') translate('+(-(cx-50/z)).toFixed(2)+'%,'+(-(cy-50/z)).toFixed(2)+'%)';
+}
+function clipHtml(sc){
+  return `<div class="clip"><div class="cvp"><div class="cstage" id="cstage">${scene(sc.sc,p(sc.ti))}</div><div class="csub" id="csub" aria-live="polite"></div></div><div class="cbar"><i id="cprog"></i></div><div class="row" style="margin-block-start:8px"><button class="btn ghost" data-act="clipx">↻ ${esc(t('clipRe'))}</button><button class="btn ghost" data-act="clipoff">✕ ${esc(t('clipOff'))}</button></div></div>`;
+}
+let clipTm=0;
+function runClip(){
+  clearTimeout(clipTm);
+  const sc=SC.find(x=>x.id===S.clip);if(!sc)return;
+  const parts=clipParts(sc),shots=[{x:200,y:120,z:1,txt:(sc.re?t('clipUpd')+' ':'')+p(sc.in)}].concat(parts.map((q,i)=>{const f=clipFocus(sc,i);return {x:f[0],y:f[1],z:f[2],txt:p(q)};})).concat([{x:200,y:120,z:1,txt:t('clipEnd')}]);
+  const total=shots.reduce((a,x)=>a+Math.max(3200,x.txt.length*70),0);let done=0,i=0;
+  const step=()=>{
+    const st=$('cstage'),sub=$('csub'),pg=$('cprog');
+    if(!st||S.clip!==sc.id)return;
+    if(i>=shots.length){pg.style.width='100%';return;}
+    const sh=shots[i],d=Math.max(3200,sh.txt.length*70);
+    st.style.transformOrigin='0 0';st.style.transform=clipTr(sh.x,sh.y,sh.z);
+    sub.classList.remove('on');void sub.offsetWidth;sub.textContent=sh.txt;sub.classList.add('on');
+    pg.style.transition='none';pg.style.width=(done/total*100)+'%';void pg.offsetWidth;pg.style.transition='width '+d+'ms linear';pg.style.width=((done+d)/total*100)+'%';
+    done+=d;i++;clipTm=setTimeout(step,d);
+  };
+  step();
+}
 function vPlay(){
   const sc=SC.find(x=>x.id===S.cur),r=S.res[sc.id],lock=!!r,rev=!!(r&&r.ivShown),P=S.prac,k=bases().indexOf(baseOf(sc.id))+1;
   const caseLine=P?`${esc(t('caseN'))} ${num(k)}${P.cfg.n?' / '+num(P.cfg.n):''}`:`${esc(t('caseN'))} ${num(k)} · ${esc(t('okSoFar'))} ${num(okCount())}/${num(REQ)}`;
   let h=`<section class="panel"><div class="row" style="justify-content:space-between;margin-block-end:12px">${P?`<button class="btn ghost" data-act="pexit">${esc(t('pExit'))}</button>`:'<span></span>'}<div class="row">${tmrHtml()}<button class="btn ghost" data-act="how">${esc(t('howShort'))}</button></div></div>
   ${P?'':progDots(k)}
   <p class="muted" style="margin:8px 0 12px;font-size:13.5px"><b>${caseLine}</b>${P?` · ${esc(t('pracT'))}`:''}${sc.re?` · <span class="tag mid">${esc(t('reTag'))}</span>`:''}</p>
-  <div class="hero">${scene(sc.sc,p(sc.ti))}</div>
+  ${S.clip===sc.id?clipHtml(sc):`<div class="hero">${scene(sc.sc,p(sc.ti))}</div>${clipOk(sc)&&!lock?`<button class="btn ghost clipbtn" data-act="clip">▶ ${esc(t('clipBtn'))}</button>`:''}`}
   <h2 style="margin-block-start:14px">${esc(p(sc.ti))}</h2><p style="margin:0">${esc(p(sc.st))}</p>
   ${sc.prev?`<details class="gl" style="margin-block-start:10px"><summary>${esc(t('prevD'))}</summary><p>${esc(p(sc.prev))}</p></details>`:''}</section>
   <section class="panel form ${lock?'locked':''}">`;
@@ -1527,6 +1581,7 @@ Object.assign(TXT,{
  retryNote:['This scenario does not count because not every item was correct. You will get another scenario at the same risk level.','هذا السيناريو لا يُحتسب لأن بعض البنود لم تكن صحيحة. ستحصل على سيناريو آخر بمستوى الخطر نفسه.'],
  ivPlus1:['Plus all Low Risk interventions','بالإضافة إلى كل تدخلات الخطر المنخفض'],
  ivPlus2:['Plus all Low and Moderate Risk interventions','بالإضافة إلى كل تدخلات الخطر المنخفض والمتوسط'],
+ clipBtn:['Watch the case (short clip)','شاهد الحالة (مقطع قصير)'],clipRe:['Replay','إعادة'],clipOff:['Close clip','إغلاق المقطع'],clipEnd:['Now answer the form below.','الآن أجب عن النموذج أدناه.'],
  goodL:['Correct scenarios','السيناريوهات الصحيحة'],goodOf:['{a} correct out of {b} attempted','{a} صحيحة من أصل {b} محاولة'],progTxt:['Progress: {a} of 6 correct scenarios, {b} attempted.','التقدم: {a} من 6 سيناريوهات صحيحة، {b} محاولة.'],
  admAtt:['Scenarios attempted','السيناريوهات المحاولة'],kAtt:['Avg. scenarios attempted','متوسط السيناريوهات المحاولة'],certPend:['Passed, certificate not printed','نجحوا ولم يطبعوا الشهادة'],certCol:['Certificate','الشهادة'],
  recQ:['Saved on this device. It will be sent automatically when the connection is back.','حُفظت على هذا الجهاز وستُرسل تلقائيًا عند عودة الاتصال.'],
@@ -1610,8 +1665,9 @@ function render(){
   $('app').dir=S.lang==='ar'?'rtl':'ltr';
   document.documentElement.lang=S.lang;
   const v=S.view==='start'?vStart():S.view==='how'?vHow():S.view==='gate'?vHow(true):S.view==='prac'?vPrac():S.view==='pracend'?vPracEnd():S.view==='timeup'?vTimeup():S.view==='hub'?vHub():S.view==='play'?vPlay():S.view==='admin'?vAdmin():vReport();
-  savePass();$('root').innerHTML=topBar()+bannerHtml()+v+foot()+(S.modal?modalHtml():'')+(S.confirm?confirmHtml():'');
-  if(S.modal){const mc=$('m-cont');if(mc)mc.focus();}
+  if(S.clip&&S.view!=='play')S.clip=null;savePass();$('root').innerHTML=topBar()+bannerHtml()+v+foot()+(S.modal?modalHtml():'')+(S.confirm?confirmHtml():'');
+  if(S.modal){const mc=$('m-print');if(mc)mc.focus();}
+  if(S.clip&&S.view==='play')runClip();
   if(S.confirm){const mc=$('cf-stay');if(mc)mc.focus();}
   if(S.view==='gate')updGate();
   if(S.order.length&&S.view!=='admin'&&!S.prac)persist();
@@ -1660,6 +1716,8 @@ document.addEventListener('click',e=>{
   else if(a==='hgo')goHome();
   else if(a==='how'){S.back=S.view;go('how');}
   else if(a==='howback')go(S.back&&S.back!=='how'?S.back:'start');
+  else if(a==='clip'||a==='clipx'){S.clip=S.cur;render();}
+  else if(a==='clipoff'){clearTimeout(clipTm);S.clip=null;render();}
   else if(a==='ivshow'){const r=S.res[S.cur];if(!r)return;if(!redReady(r)){const al=$('ivalert');if(al){al.textContent=t(r.red?'ivRedWait':'ivRedMsg');al.hidden=false;al.scrollIntoView({block:'center'});}return;}r.ivShown=true;if(!S.prac)persist();render();const ab=$('fbk');if(ab)ab.scrollIntoView({block:'start'});}
   else if(a==='next'){if(S.prac)nextPrac();else advance();}
   else if(a==='mlater'){S.modal=false;S.seen6=true;S.ext=true;nextCase();}
