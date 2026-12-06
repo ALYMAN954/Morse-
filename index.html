@@ -240,6 +240,7 @@ details.faq{border-top:1px solid var(--line);padding-block:8px}details.faq summa
 @keyframes csin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .cbar{height:5px;background:var(--line);border-radius:3px;margin-block-start:8px;overflow:hidden}.cbar i{display:block;height:100%;width:0;background:var(--accent,#0e6a65)}
 .clipbtn{margin-block-start:10px}
+.lk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.lkk,.lkv{padding:8px 12px;border-block-end:1px solid var(--line);min-width:0;overflow-wrap:anywhere}.lkk{font-weight:700;color:var(--muted,#5a6b70);font-size:.82em}
 .btn.dis{opacity:.45;cursor:not-allowed}
 .redbox{margin-block:16px 6px;border:3px solid #c62828;background:#fdecea;color:#7a0c0c;border-radius:12px;padding:16px 18px}
 .redchk{display:flex;gap:14px;align-items:flex-start;cursor:pointer}.redchk input{width:28px;height:28px;flex:none;accent-color:#c62828;margin-top:4px}
@@ -904,10 +905,14 @@ const setPanel=()=>{const sg=(k,v,l)=>`<button data-act="pref" data-k="${k}" dat
   return `<section class="setp"><div><h3>${esc(t('thL'))}</h3><div class="seg">${sg('theme','auto',t('thAuto'))}${sg('theme','light',t('thLight'))}${sg('theme','dark',t('thDark'))}</div></div>
   <div><h3>${esc(t('colL'))}</h3><div class="seg">${cols.map(c=>`<button class="sw" style="background:${c[1]}" data-act="pref" data-k="accent" data-v="${c[0]}" aria-pressed="${PREF.accent===c[0]}" aria-label="${esc(t(c[2]))}" title="${esc(t(c[2]))}"></button>`).join('')}</div></div>
   <div><h3>${esc(t('fsL'))}</h3><div class="seg">${sg('fs',0,'A')}${sg('fs',1,'A+')}${sg('fs',2,'A++')}</div></div></section>`;};
-const VER='v2026.11.18';
+const VER='v2026.12.06';
 const foot=()=>`<footer class="foot"><b class="pol">${esc(t('disc'))}</b>${SHEET_URL&&!IS_OWNER?`<br><button class="linkbtn" data-act="admin">${esc(t('sup'))}</button>`:''}<div class="by">${esc(t('by'))} · <bdi dir="ltr">${VER}</bdi></div></footer>`;
 const UNITS=[['MMSW',['Male Medical Surgical Ward','جناح الباطنة والجراحة للرجال']],['FMSW',['Female Medical Surgical Ward','جناح الباطنة والجراحة للنساء']],['PW',['','']],['OTHER',['Others','أخرى']]];
 const UALIAS={'MALE WARD':'MMSW','MAL WORD':'MMSW','MALE MEDICAL SURGICAL WARD':'MMSW','FEMALE WARD':'FMSW','FEMALE MEDICAL SURGICAL WARD':'FMSW'};
+const normId=h=>String(h==null?'':h).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/\.0+$/,'').replace(/\D/g,'').replace(/^0+(?=\d)/,'');
+const cleanName=n=>String(n||'').replace(/\s+/g,' ').trim();
+const idLive=h=>String(h||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/\D/g,'');
+const inValid=()=>cleanName(S.name).length>=2&&/^\d{1,10}$/.test(normId(S.hid))&&!!String(S.unit||'').trim();
 const normUnit=u=>{const x=String(u||'').trim().toUpperCase().replace(/\s+/g,' ');return UALIAS[x]||x;};
 const who=()=>`<div class="who"><span>${esc(S.name)}</span><span>ID ${esc(S.hid)}</span><span>${esc(S.unit)}</span></div>`;
 const legend=()=>`<div class="legend"><div>${RISK.map(r=>`<div>${r.r[0]===51?'≥51':r.r[0]+' - '+r.r[1]}: ${esc(p(r.n))}</div>`).join('')}</div><div class="muted">${esc(t('formNote'))}</div></div>`;
@@ -1067,7 +1072,7 @@ function advance(){
 const gateList=()=>{try{return JSON.parse(ls.get('mfs_gate')||'[]');}catch(e){return [];}};
 const gateDone=()=>gateList().includes(String(S.hid).trim());
 function startFlow(){
-  if(!(S.name.trim()&&S.hid.trim()&&S.unit.trim()))return;
+  if(!inValid())return;S.name=cleanName(S.name);S.hid=normId(S.hid);
   if(S.order.length||gateDone()){startTest();return;}
   S.gateT0=Date.now();go('gate');
 }
@@ -1085,7 +1090,7 @@ function gateGo(){
 function goHome(){S.modal=false;S.confirm=false;if(S.prac){leavePrac('start');return;}go('start');}
 const confirmHtml=()=>`<div class="mdl" role="dialog" aria-modal="true" aria-labelledby="cf-t"><div class="box"><h2 id="cf-t">${esc(t('homeQ'))}</h2><p>${esc(S.prac?t('homeBp'):t('homeB'))}</p><div class="row"><button class="btn" id="cf-stay" data-act="hstay">${esc(t('stay'))}</button><button class="btn ghost" data-act="hgo">${esc(t('goHome'))}</button></div></div></div>`;
 function startTest(){
-  if(!(S.name.trim()&&S.hid.trim()&&S.unit.trim()))return;
+  if(!inValid())return;S.name=cleanName(S.name);S.hid=normId(S.hid);
   if(S.order.length)go('hub');else{S.t0=Date.now();S.ext=false;S.expired=false;newPlan();nextCase();}
 }
 function retakeTest(){
@@ -1159,7 +1164,7 @@ function vTimeup(){
 function vStart(){
   if(S.uSel===undefined)S.uSel=S.unit?(UNITS.some(u=>u[0]===S.unit&&u[0]!=='OTHER')?S.unit:'OTHER'):'';
   if(S.uSel==='OTHER'&&S.uOther===undefined)S.uOther=S.unit==='OTHER'?'':S.unit;
-  const ready=S.name.trim()&&S.hid.trim()&&S.unit.trim(),started=S.order.length>0;
+  const ready=inValid(),badId=!!S.hid&&!/^\d+$/.test(idLive(S.hid)),started=S.order.length>0;
   return resumeBox()+`  <section class="panel"><div class="row" style="justify-content:space-between;margin-block-end:12px"><h2 style="margin:0">${esc(t('signIn'))}</h2><button class="btn ghost" data-act="how">${esc(t('howShort'))}</button></div><p class="muted" style="margin:0 0 14px">${esc(t('need'))}</p>
   <div class="grid3" style="margin-block-end:18px">
    <div><label class="f" for="in-name">${esc(t('name'))}</label><input id="in-name" type="text" autocomplete="off" value="${esc(S.name)}"></div>
@@ -1231,8 +1236,8 @@ function ivLevel(lv,sel,done){
 }
 /* the fixed red mandatory item: always English + Arabic, large */
 function redHtml(r,must){
-  const bl=x=>`<span class="rl" lang="en" dir="ltr">${esc(x[0])}</span>`;
-  return `<div class="redbox${must?'':' ro'}"><label class="redchk">${must?`<input type="checkbox" data-red ${r.red?'checked':''}>`:'<b class="ck" aria-hidden="true">✓</b>'}<span class="rbody" dir="ltr" style="text-align:left"><span class="rtt" lang="en" dir="ltr">${esc(RED[2][0])}</span>
+  const bl=x=>`<span class="rl">${esc(p(x))}</span>`;
+  return `<div class="redbox${must?'':' ro'}"><label class="redchk">${must?`<input type="checkbox" data-red ${r.red?'checked':''}>`:'<b class="ck" aria-hidden="true">✓</b>'}<span class="rbody" dir="${S.lang==='ar'?'rtl':'ltr'}" lang="${S.lang}" style="text-align:start"><span class="rtt">${esc(p(RED[2]))}</span>
   <ul class="rul">${RED[3].map(d=>`<li>${bl(d)}</li>`).join('')}</ul></span></label>${must?`<p class="redhint">${esc(t('ivRedHint'))}</p>`:''}</div>`;
 }
 const redReady=r=>!!(r&&r.red&&r.redAt&&Date.now()-r.redAt>=RED_MS);
@@ -1452,8 +1457,8 @@ async function postSheet(att,pdf){
 /* ---- certificate memory (this device) + printed flag ---- */
 const PASSK='mfs_pass';
 const passMap=()=>{try{return JSON.parse(ls.get(PASSK)||'{}')||{};}catch(e){return {};}};
-const getPass=h=>passMap()[String(h||'').trim()];
-function setPass(h,o){h=String(h||'').trim();if(!h)return;const m=passMap();m[h]=Object.assign(m[h]||{},o);ls.set(PASSK,JSON.stringify(m));}
+const getPass=h=>passMap()[normId(h)];
+function setPass(h,o){h=normId(h);if(!h)return;const m=passMap();m[h]=Object.assign(m[h]||{},o);ls.set(PASSK,JSON.stringify(m));}
 function savePass(){
   if(S.prac||!S.hid||okCount()<REQ)return;
   if(!getPass(S.hid))setPass(S.hid,{name:S.name,unit:S.unit,at:new Date().toISOString(),att:attCount(),good:okCount()});
@@ -1492,10 +1497,12 @@ function groupRows(rows){
   const m={};
   rows.forEach(r=>{
     const a={at:r.at,cases:r.cases,ok:r.ok,total:r.total,pct:r.pass?100:r.pct,pass:r.pass,list:r.list||[],pdf:r.pdf||''};
-    const g=m[r.hid]=m[r.hid]||{id:r.hid,attempts:[]};
+    const hk=normId(r.hid)||String(r.hid),g=m[hk]=m[hk]||{id:hk,attempts:[]};
     if((a.list||[]).some(x=>x&&x.cert)){g.certAt=r.at;return;}
-    g.attempts.push(a);Object.assign(g,{name:r.name,hid:r.hid,unit:normUnit(r.unit),updated:r.at,cases:r.cases,ok:r.ok,total:r.total,pct:a.pct,pass:r.pass});
+    g.attempts.push(a);Object.assign(g,{name:cleanName(r.name),hid:hk,unit:normUnit(r.unit),updated:r.at,cases:r.cases,ok:r.ok,total:r.total,pct:a.pct,pass:r.pass});
   });
+  /* older rows have no session id: rows of one run keep growing in scenario count, so group them */
+  Object.values(m).forEach(g=>{let cur=0,pc=-1,pt=0;g.attempts.forEach(x=>{if((x.list||[]).some(y=>y&&y.sid))return;const tt=new Date(x.at).getTime();if(!(+x.cases>pc)||tt-pt>18e5||!cur)cur++;x.psid='p'+g.id+'_'+cur;pc=+x.cases;pt=tt;});});
   return Object.values(m).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
 }
 async function loadAdmin(){
@@ -1524,12 +1531,27 @@ function admList(){
    <td><details class="gl"><summary>${num(sessN(r.attempts||[]))}</summary>${(r.attempts||[]).slice().reverse().map(a=>`<p><b>${esc(fmtAt(a.at))}</b>: ${num(a.pct)}% · ${num(a.cases)} ${esc(t('scen'))}${/^https:\/\//.test(a.pdf||'')?` · <a href="${esc(a.pdf)}" target="_blank" rel="noopener">PDF</a>`:''}<br><small class="muted">${(a.list||[]).filter(x=>x&&x.t!==undefined).map(x=>esc(x.t)+' ('+num(x.us)+'/'+num(x.ts)+')').join(' · ')}</small></p>`).join('')}</details></td><td>${r.pass?(r.certAt?'✓ '+esc(fmtAt(r.certAt)):'✗'):'-'}</td></tr>`).join('')+`</tbody></table></div>`;
 }
 
-const sidOf=a=>{const d=(a.list||[]).find(x=>x&&x.sid!==undefined);return d&&d.sid?d.sid:'at'+a.at;};
+const sidOf=a=>{const d=(a.list||[]).find(x=>x&&x.sid!==undefined);return d&&d.sid?d.sid:(a.psid||'at'+a.at);};
 const sessN=l=>new Set(l.map(sidOf)).size;
 function admAtts(){const o=[];(S.adm?S.adm.rows:[]).forEach(r=>(r.attempts||[]).forEach(a=>o.push(Object.assign({},a,{name:r.name,hid:r.hid,unit:r.unit}))));return o;}
+function admRange(){
+  const P=S.admP,now=new Date(),FAR=new Date(8.64e15);
+  if(P==='c')return [S.admFrom?new Date(S.admFrom+'T00:00:00'):new Date(0),S.admTo?new Date(S.admTo+'T23:59:59.999'):FAR];
+  return [P===1?new Date(now.getFullYear(),now.getMonth(),now.getDate()):P?new Date(now.getTime()-P*864e5):new Date(0),FAR];
+}
+/* one session = one test run (rows of the same session id are merged) */
+function admSessions(atts){
+  const m=new Map();
+  atts.forEach(a=>{const k=a.hid+'|'+sidOf(a);let x=m.get(k);
+    if(!x){x={hid:a.hid,name:a.name,unit:a.unit,first:a.at,last:a.at,cases:0,pct:0,pass:false,list:[],pdf:''};m.set(k,x);}
+    if(String(a.at)<String(x.first))x.first=a.at;if(String(a.at)>=String(x.last)){x.last=a.at;x.pct=a.pct;}
+    x.cases=Math.max(x.cases,+a.cases||0);x.pass=x.pass||!!a.pass;if((a.list||[]).length>=x.list.length)x.list=a.list||[];if(a.pdf)x.pdf=a.pdf;});
+  const o=[...m.values()];o.forEach(x=>{if(x.pass)x.pct=100;});
+  return o.sort((a,b)=>String(a.first).localeCompare(String(b.first)));
+}
 function admSum(){
-  const P=S.admP,now=new Date(),start=P===1?new Date(now.getFullYear(),now.getMonth(),now.getDate()):P?new Date(now.getTime()-P*864e5):new Date(0);
-  const all=admAtts().filter(a=>!S.admU||a.unit===S.admU).sort((a,b)=>String(a.at).localeCompare(String(b.at))),at=all.filter(a=>new Date(a.at)>=start);
+  const [start,end]=admRange();
+  const all=admAtts().filter(a=>!S.admU||a.unit===S.admU).sort((a,b)=>String(a.at).localeCompare(String(b.at))),at=all.filter(a=>{const d=new Date(a.at);return d>=start&&d<=end;});
   const last={};at.forEach(a=>last[a.hid]=a);
   const staff=Object.values(last),passed=staff.filter(a=>a.pass),failed=staff.filter(a=>!a.pass);
   const dom=ITEMS.map(()=>({ok:0,n:0}));let withDom=0;
@@ -1545,7 +1567,7 @@ function admSum(){
     avgPct:at.length?Math.round(at.reduce((x,a)=>x+(+a.pct||0),0)/at.length):0,
     rate:staff.length?Math.round(passed.length/staff.length*100):0};
 }
-const admPer=()=>({1:t('pToday'),7:t('p7'),30:t('p30'),0:t('pAll')}[S.admP]);
+const admPer=()=>S.admP==='c'?`${S.admFrom||'…'} → ${S.admTo||'…'}`:({1:t('pToday'),7:t('p7'),30:t('p30'),0:t('pAllP')}[S.admP]);
 function admText(){
   const m=admSum(),w=m.dom.filter(d=>d.pct!==null).sort((a,b)=>a.pct-b.pct).slice(0,3);
   let x=`*${t('waHead')}*\n${admPer()} · ${fmtDate()}\n`;
@@ -1556,9 +1578,10 @@ function admText(){
   return x;
 }
 function admSumHtml(){
-  const m=admSum(),per=[[1,'pToday'],[7,'p7'],[30,'p30'],[0,'pAll']];
+  const m=admSum(),per=[[1,'pToday'],[7,'p7'],[30,'p30'],[0,'pAllP']];
   const ib=m.dom.slice().sort((a,b)=>(a.pct===null)-(b.pct===null)||a.pct-b.pct);
   return `<div class="seg" role="group" style="margin-block:6px 0">${per.map(([v,k])=>`<button data-act="admp" data-v="${v}" aria-pressed="${S.admP===v}">${esc(t(k))}</button>`).join('')}</div>
+  <div class="row" style="margin-block:8px;align-items:center"><label class="f" for="adm-from" style="margin:0">${esc(t('dFrom'))}</label><input id="adm-from" type="date" dir="ltr" value="${esc(S.admFrom||'')}" style="max-width:170px"><label class="f" for="adm-to" style="margin:0">${esc(t('dTo'))}</label><input id="adm-to" type="date" dir="ltr" value="${esc(S.admTo||'')}" style="max-width:170px"><button class="btn" id="axl" data-act="axl">⬇ ${esc(t('exportP'))}</button></div>
   ${m.at.length?`<div class="kpis"><div class="kpi"><small>${esc(t('kStaff'))}</small><b>${num(m.staff.length)}</b></div><div class="kpi"><small>${esc(t('kPass'))}</small><b style="color:var(--good)">${num(m.passed.length)}</b></div><div class="kpi"><small>${esc(t('kFail'))}</small><b style="color:var(--bad)">${num(m.failed.length)}</b></div><div class="kpi"><small>${esc(t('kRate'))}</small><b><bdi dir="ltr">${num(m.rate)}%</bdi></b></div><div class="kpi"><small>${esc(t('kAvg'))}</small><b><bdi dir="ltr">${num(m.avgPct)}%</bdi></b></div><div class="kpi"><small>${esc(t('kTry'))}</small><b>${m.avgTry===null?'-':num(m.avgTry)}</b></div><div class="kpi"><small>${esc(t('kAtt'))}</small><b>${m.avgAtt===null?'-':num(m.avgAtt)}</b></div></div>
   <h3 style="margin:8px 0 4px">${esc(t('wkItems'))}</h3>${m.withDom?ib.map(d=>d.pct===null?'':`<div class="ib"><div>${num(d.i+1)}. ${esc(p(ITEMS[d.i].q))}</div><div class="tr"><i class="${d.pct<60?'w':d.pct<80?'m':''}" style="width:${d.pct}%"></i></div><div class="num"><bdi dir="ltr">${num(d.pct)}%</bdi></div></div>`).join(''):`<p class="muted">${esc(t('noItemData'))}</p>`}
   <h3 style="margin:14px 0 4px">${esc(t('commonErr'))}</h3>${m.topMis.length?`<ul class="act">${m.topMis.map(x=>`<li><b>${num(x.i+1)}. ${esc(p(ITEMS[x.i].q))}</b>: ${esc(t('chose'))} «${esc(p(ITEMS[x.i].o[x.g]))}» ${esc(t('instead'))} «${esc(p(ITEMS[x.i].o[x.c]))}» <small class="muted">(×<bdi dir="ltr">${num(x.n)}</bdi>)</small></li>`).join('')}</ul>`:`<p class="muted">${esc(t('noErrData'))}</p>`}
@@ -1568,6 +1591,14 @@ function admSumHtml(){
 }
 
 Object.assign(TXT,{
+ pAllP:['All','الكل'],
+ clipUpd:['Update: the condition has changed.','تحديث: تغيّرت الحالة.'],
+ moreTxt:['You have not completed 6 correct scenarios yet. Read the rationale of each case, then retake the test. Your result has been recorded.','لم تكمل 6 سيناريوهات صحيحة بعد. اقرأ تعليل كل حالة ثم أعد الاختبار. تم تسجيل نتيجتك.'],
+ noDl:['Saving files is not available in this view. Open the page in your phone or computer browser.','حفظ الملفات غير متاح في هذا العرض. افتح الصفحة في متصفح الهاتف أو الحاسوب.'],
+ badId:['Employee ID must be numbers only.','الرقم الوظيفي أرقام فقط.'],
+ lkT:['Employee lookup','بحث عن موظف'],lkPh:['Employee ID or name','الرقم الوظيفي أو الاسم'],lkHint:['Enter an employee ID to see attempts and results.','أدخل الرقم الوظيفي لعرض المحاولات والنتائج.'],lkNone:['No employee found.','لا يوجد موظف بهذا الرقم أو الاسم.'],
+ lkPass:['Passed attempts','محاولات ناجحة'],lkFail:['Not passed attempts','محاولات غير ناجحة'],lkStatus:['Current status','الحالة الحالية'],lkFirst:['First attempt','أول محاولة'],lkLast:['Last attempt','آخر محاولة'],lkScen:['Scenarios attempted (total)','السيناريوهات المحاولة (المجموع)'],lkPassOn:['passed on','نجح في'],lkPer:['Period','المدة'],
+ dFrom:['From','من'],dTo:['To','إلى'],exportP:['Export Excel (selected period)','تصدير Excel (المدة المختارة)'],
  disc:['Hospital policy: NUR-017 (Rev-6)','سياسة المستشفى: NUR-017 (Rev-6)'],
  mTitle:['Congratulations! Print your certificate','مبروك! اطبع شهادتك'],
  mBody:['You completed 6 correct scenarios and passed with 100%. Print your certificate now, or choose Later and print it from the banner at the top of the page.','أكملت 6 سيناريوهات صحيحة ونجحت بنسبة 100%. اطبع شهادتك الآن، أو اختر لاحقًا واطبعها من الشريط أعلى الصفحة.'],
@@ -1617,31 +1648,64 @@ const SERVICES=[
 function servicesHtml(){
   return `<details class="gl svc" dir="ltr" lang="en" style="margin-block:6px 14px"><summary><b>App services</b></summary>${SERVICES.map(g=>`<h3 style="margin:12px 0 4px">${g[0]}</h3><ul class="act">${g[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>`;
 }
+function lookupCard(){
+  const q=String(S.admId||'').trim(),rows=S.adm?S.adm.rows:[];
+  if(!q)return `<p class="muted">${esc(t('lkHint'))}</p>`;
+  const nq=normId(q),ex=nq?rows.find(r=>normId(r.hid)===nq):null;
+  if(!ex){
+    const ql=q.toLowerCase(),ms=rows.filter(r=>String(r.name||'').toLowerCase().includes(ql)||(nq&&normId(r.hid).includes(nq))).slice(0,8);
+    return ms.length?`<div class="row">${ms.map(r=>`<button class="btn ghost" data-act="admpick" data-v="${esc(r.hid)}">${esc(r.name||'')} · ${esc(r.hid)}</button>`).join('')}</div>`:`<p class="muted">${esc(t('lkNone'))}</p>`;
+  }
+  const ss=admSessions((ex.attempts||[]).map(a=>Object.assign({},a,{hid:ex.hid,name:ex.name,unit:ex.unit}))),np=ss.filter(x=>x.pass).length,fp=ss.find(x=>x.pass);
+  const kv=(k,v)=>`<div class="lkk">${esc(t(k))}</div><div class="lkv">${v}</div>`;
+  return `<div class="lk">
+  ${kv('name',esc(ex.name||''))}${kv('hid',`<bdi dir="ltr">${esc(ex.hid)}</bdi>`)}${kv('unit',esc(ex.unit||''))}
+  ${kv('attempts',`<b>${num(ss.length)}</b>`)}${kv('lkPass',`<b style="color:var(--good)">${num(np)}</b>`)}${kv('lkFail',`<b style="color:var(--bad)">${num(ss.length-np)}</b>`)}
+  ${kv('lkStatus',`<span class="tag ${np?'ok':'no'}">${esc(np?t('comp'):t('rev'))}</span>${fp?` <small class="muted">${esc(t('lkPassOn'))} ${esc(fmtAt(fp.last))}</small>`:''}`)}
+  ${kv('lkFirst',esc(ss.length?fmtAt(ss[0].first):'-'))}${kv('lkLast',esc(ss.length?fmtAt(ss[ss.length-1].last):'-'))}
+  ${kv('lkScen',num(ss.reduce((x,y)=>x+y.cases,0)))}${kv('certCol',np?(ex.certAt?'✓ '+esc(fmtAt(ex.certAt)):'✗'):'-')}
+  </div>
+  <div class="paper-wrap" style="margin-block-start:10px"><table class="tbl"><thead><tr><th>#</th><th>${esc(t('date'))}</th><th>${esc(t('result'))}</th><th>${esc(t('admAtt'))}</th><th>${esc(t('overall'))}</th><th>PDF</th></tr></thead><tbody>
+  ${ss.map((x,i)=>`<tr><td>${num(i+1)}</td><td>${esc(fmtAt(x.first))}</td><td><span class="tag ${x.pass?'ok':'no'}">${esc(x.pass?t('comp'):t('rev'))}</span></td><td>${num(x.cases)}</td><td>${num(x.pct)}%</td><td>${/^https:\/\//.test(x.pdf||'')?`<a href="${esc(x.pdf)}" target="_blank" rel="noopener">PDF</a>`:'-'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function lookupHtml(){
+  return `<div style="margin-block:6px 18px"><h3 style="margin:0 0 6px">${esc(t('lkT'))}</h3><input id="adm-id" type="text" inputmode="search" autocomplete="off" style="max-width:340px" placeholder="${esc(t('lkPh'))}" value="${esc(S.admId||'')}"><div id="adm-card" style="margin-block-start:10px">${lookupCard()}</div></div>`;
+}
 function vAdmin(){
   const A=S.adm||{state:'loading',rows:[]};
   return `<section class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(t('admTitle'))}</h2></div>
-  <div class="row" style="margin-block:12px"><input id="adm-q" type="text" style="max-width:320px" placeholder="${esc(t('search'))}" value="${esc(S.admQ||'')}"><select id="adm-u" style="min-width:150px"><option value="">${esc(t('admUnit'))}</option>${[...new Set((S.adm?S.adm.rows:[]).map(r=>r.unit).filter(Boolean))].sort().map(u=>`<option value="${esc(u)}" ${S.admU===u?'selected':''}>${esc(u)}</option>`).join('')}</select><button class="btn ghost" data-act="refresh">${esc(t('refresh'))}</button><button class="btn" id="axl" data-act="axl" ${A.rows.length?'':'disabled'}>${esc(t('exportAll'))}</button></div>
+  <div class="row" style="margin-block:12px"><input id="adm-q" type="text" style="max-width:320px" placeholder="${esc(t('search'))}" value="${esc(S.admQ||'')}"><select id="adm-u" style="min-width:150px"><option value="">${esc(t('admUnit'))}</option>${[...new Set((S.adm?S.adm.rows:[]).map(r=>r.unit).filter(Boolean))].sort().map(u=>`<option value="${esc(u)}" ${S.admU===u?'selected':''}>${esc(u)}</option>`).join('')}</select><button class="btn ghost" data-act="refresh">${esc(t('refresh'))}</button></div>
   <p id="msg" class="muted" role="status" style="margin:0 0 8px">${esc(S.msg)}</p>
   ${servicesHtml()}
-  ${A.state==='ok'?`<div style="margin-block:6px 18px"><h3 style="margin:0">${esc(t('sumT'))}</h3>${admSumHtml()}</div>`:''}
+  ${A.state==='ok'?lookupHtml()+`<div style="margin-block:6px 18px"><h3 style="margin:0">${esc(t('sumT'))}</h3>${admSumHtml()}</div>`:''}
   ${(A.state==='key'||A.state==='err')&&!(IS_OWNER&&DB)?`<div class="row" style="margin-block-end:10px"><input id="adm-key" type="password" autocomplete="off" style="max-width:260px" placeholder="${esc(t('adminKey'))}"><button class="btn" data-act="admkey">${esc(t('openBtn'))}</button></div>`:''}
   ${SHEET_URL&&!(IS_OWNER&&DB)&&A.state==='ok'?`<button class="linkbtn" data-act="admout">${esc(t('admOut'))}</button>`:''}
   <div id="adm-list">${A.state==='loading'?`<p class="muted">${esc(t('loading'))}</p>`:A.state==='err'?`<p class="muted">${esc(t('admErr'))}</p>`:A.state==='key'?'':admList()}</div></section>`;
 }
 async function saveAdmin(){
   const btn=$('axl'),msg=$('msg'),say=m=>{S.msg=m;if(msg)msg.textContent=m;};
-  btn.disabled=true;say(t('prep'));
+  if(btn)btn.disabled=true;say(t('prep'));
   try{
     const dl=await getSaver();
-    const X=window.XLSX,wb=X.utils.book_new(),rows=S.adm.rows;
-    const a1=[[t('name'),t('hid'),t('unit'),t('last'),t('admAtt'),t('overall'),t('result'),t('attempts'),t('certCol')]].concat(rows.map(r=>[r.name,r.hid,r.unit,fmtAt(r.updated),r.cases,r.pct+'%',r.pass?'PASS':'NOT YET PASSED',sessN(r.attempts||[]),r.pass?(r.certAt?fmtAt(r.certAt):'NOT PRINTED'):'-']));
-    const w1=X.utils.aoa_to_sheet(a1);w1['!cols']=[{wch:28},{wch:14},{wch:26},{wch:22},{wch:12},{wch:12},{wch:18},{wch:10},{wch:22}];
-    const a2=[[t('name'),t('hid'),t('unit'),t('date'),t('cases'),t('overall'),t('result'),t('scen')]];
-    rows.forEach(r=>(r.attempts||[]).forEach(a=>a2.push([r.name,r.hid,r.unit,fmtAt(a.at),a.cases,a.pct+'%',a.pass?'PASS':'NOT YET PASSED',(a.list||[]).filter(x=>x&&x.t!==undefined).map(x=>x.t+' ('+x.us+'/'+x.ts+')').join(' | ')])));
-    const w2=X.utils.aoa_to_sheet(a2);w2['!cols']=[{wch:28},{wch:14},{wch:26},{wch:22},{wch:12},{wch:12},{wch:18},{wch:80}];
-    X.utils.book_append_sheet(wb,w1,t('staff'));X.utils.book_append_sheet(wb,w2,t('attempts'));
+    const X=window.XLSX,wb=X.utils.book_new(),[from,to]=admRange(),rows=S.adm.rows;
+    const inR=a=>{const d=new Date(a.at);return d>=from&&d<=to;};
+    const atts=admAtts().filter(a=>(!S.admU||a.unit===S.admU)&&inR(a));
+    const ss=admSessions(atts),cert={};rows.forEach(r=>{cert[r.hid]=r.certAt||'';});
+    const by={};ss.forEach(x=>(by[x.hid]=by[x.hid]||[]).push(x));
+    const emp=Object.values(by).map(l=>{const np=l.filter(x=>x.pass).length,f=l[0],e=l[l.length-1];return {name:e.name,hid:e.hid,unit:e.unit,n:l.length,np,nf:l.length-np,pass:np>0,first:f.first,last:e.last,sc:l.reduce((x,y)=>x+y.cases,0),cert:np?(cert[e.hid]?fmtAt(cert[e.hid]):'NOT PRINTED'):'-'};}).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+    const tag=x=>x?'PASS':'NOT YET PASSED';
+    const a1=[[t('name'),t('hid'),t('unit'),t('attempts'),t('lkPass'),t('lkFail'),t('result'),t('lkFirst'),t('lkLast'),t('lkScen'),t('certCol')]].concat(emp.map(e=>[e.name,e.hid,e.unit,e.n,e.np,e.nf,tag(e.pass),fmtAt(e.first),fmtAt(e.last),e.sc,e.cert]));
+    const w1=X.utils.aoa_to_sheet(a1);w1['!cols']=[{wch:28},{wch:12},{wch:14},{wch:10},{wch:10},{wch:12},{wch:18},{wch:22},{wch:22},{wch:14},{wch:18}];
+    const a2=[[t('name'),t('hid'),t('unit'),t('date'),t('result'),t('admAtt'),t('overall'),t('scen'),'PDF']].concat(ss.map(x=>[x.name,x.hid,x.unit,fmtAt(x.first),tag(x.pass),x.cases,x.pct+'%',(x.list||[]).filter(y=>y&&y.t!==undefined).map(y=>y.t+' ('+y.us+'/'+y.ts+')').join(' | '),/^https:\/\//.test(x.pdf||'')?x.pdf:'']));
+    const w2=X.utils.aoa_to_sheet(a2);w2['!cols']=[{wch:28},{wch:12},{wch:14},{wch:22},{wch:18},{wch:12},{wch:12},{wch:80},{wch:40}];
+    const np=emp.filter(e=>e.pass).length;
+    const a3=[[t('sumT'),''],[t('lkPer'),admPer()],[t('unit'),S.admU||t('admUnit')],[t('kStaff'),emp.length],[t('attempts'),ss.length],[t('kPass'),np],[t('kFail'),emp.length-np],[t('kRate'),(emp.length?Math.round(np/emp.length*100):0)+'%']];
+    const w3=X.utils.aoa_to_sheet(a3);w3['!cols']=[{wch:26},{wch:30}];
+    X.utils.book_append_sheet(wb,w3,t('sumT'));X.utils.book_append_sheet(wb,w1,t('staff'));X.utils.book_append_sheet(wb,w2,t('attempts'));
     if(S.lang==='ar')wb.Workbook={Views:[{RTL:true}]};
-    await dl.save({filename:'MorseFall_All_Staff_Results.xlsx',data:X.write(wb,{bookType:'xlsx',type:'array'})});
+    const dstr=d=>d.getTime()>8e15||d.getTime()<=0?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const nm='MorseFall_Results_'+(S.admP==='c'?(dstr(from)||'start')+'_to_'+(dstr(to)||'now'):({1:'Today',7:'Last7days',30:'Last30days',0:'All'}[S.admP]))+'.xlsx';
+    await dl.save({filename:nm,data:X.write(wb,{bookType:'xlsx',type:'array'})});
     say(t('saved'));
   }catch(err){say(err&&err.code==='declined'?t('declined'):t('err'));}
   const b=$('axl');if(b)b.disabled=false;
@@ -1684,15 +1748,17 @@ function go(v){S.view=v;S.msg='';render();window.scrollTo(0,0);}
 document.addEventListener('error',e=>{const el=e.target;if(el&&el.tagName==='SOURCE'){const sec=el.closest('section');if(sec)sec.hidden=true;}},true);
 document.addEventListener('input',e=>{
   const id=e.target.id;
+  if(id==='adm-id'){S.admId=e.target.value;const c=$('adm-card');if(c)c.innerHTML=lookupCard();return;}
   if(id==='adm-q'){S.admQ=e.target.value;const l=$('adm-list');if(l)l.innerHTML=admList();return;}
-  if(id==='in-name')S.name=e.target.value;else if(id==='in-hid')S.hid=e.target.value;else if(id==='in-uo'){S.uOther=e.target.value.toUpperCase();e.target.value=S.uOther;S.unit=S.uOther.trim();}else return;
-  const ok=!!(S.name.trim()&&S.hid.trim()&&S.unit.trim());['go','prbtn'].forEach(k=>{const b=$(k);if(b)b.disabled=!ok;});
+  if(id==='in-name')S.name=e.target.value;else if(id==='in-hid'){S.hid=idLive(e.target.value);e.target.value=S.hid;}else if(id==='in-uo'){S.uOther=e.target.value.toUpperCase();e.target.value=S.uOther;S.unit=S.uOther.trim();}else return;
+  const ok=inValid();['go','prbtn'].forEach(k=>{const b=$(k);if(b)b.disabled=!ok;});
 });
 document.addEventListener('change',e=>{
   if(e.target.matches('input[data-risk]')){const i=+e.target.dataset.risk,on=e.target.checked,set=new Set(PCFG.risks);if(on)set.add(i);else set.delete(i);if(!set.size)set.add(i);PCFG.risks=[...set].sort();render();return;}
   if(e.target.id==='pr-n'){PCFG.n=+e.target.value;return;}
   if(e.target.id==='in-unit'){S.uSel=e.target.value;S.unit=S.uSel==='OTHER'?(S.uOther||'').trim():S.uSel;render();return;}
   if(e.target.id==='adm-u'){S.admU=e.target.value;render();return;}
+  if(e.target.id==='adm-from'||e.target.id==='adm-to'){if(e.target.id==='adm-from')S.admFrom=e.target.value;else S.admTo=e.target.value;S.admP=(S.admFrom||S.admTo)?'c':S.admP;render();return;}
   if(e.target.matches('input[data-iv]')){const r=S.res[S.cur];if(r){const set=new Set(r.iv||[]);if(e.target.checked)set.add(e.target.value);else set.delete(e.target.value);r.iv=[...set];if(!S.prac)persist();}return;}
   if(e.target.matches('input[data-red]')){const r=S.res[S.cur];if(r){r.red=e.target.checked;r.redAt=r.red?Date.now():0;if(!S.prac)persist();redSync(r);}return;}
   if(e.target.matches('input[type=radio][data-q]')){S.draft[+e.target.dataset.q]=+e.target.value;syncSubmit();}
@@ -1705,7 +1771,8 @@ document.addEventListener('click',e=>{
   else if(a==='pref'){const k=b.dataset.k;PREF[k]=k==='fs'?+v:v;savePref();applyPrefs();render();}
   else if(a==='resume')resumeSaved();
   else if(a==='fresh'){SAVED=null;ls.del(SK);S.t0=0;S.pair={};render();}
-  else if(a==='admp'){S.admP=+v;render();}
+  else if(a==='admp'){S.admP=+v;S.admFrom='';S.admTo='';render();}
+  else if(a==='admpick'){S.admId=v;render();}
   else if(a==='wa'){const u='https://wa.me/?text='+encodeURIComponent(admText());try{window.open(u,'_blank','noopener');}catch(err){}}
   else if(a==='cpy'){const x=admText(),done=()=>{S.msg=t('copied');const m=$('msg');if(m)m.textContent=S.msg;};try{navigator.clipboard.writeText(x).then(done,done);}catch(err){done();}}
   else if(a==='admout'){S.admKey='';ls.del(AK);S.adm={state:'key',rows:[]};render();}
